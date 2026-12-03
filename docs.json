@@ -105,7 +105,8 @@
               "authentication",
               "quickstart-curl",
               "quickstart-python",
-              "quickstart-typescript"
+              "quickstart-typescript",
+              "cli"
             ]
           },
           {

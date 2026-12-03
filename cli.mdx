@@ -1,0 +1,206 @@
+---
+title: "Oddswire CLI"
+description: "Install the Oddswire CLI, connect your workspace, browse and compare current odds, and automate fixture lookups."
+---
+
+Use `oddswire` to open the full-screen console, or run a command directly for a table, JSON response, or TSV file. This guide covers the public CLI release v0.1.0.
+
+## Install
+
+### macOS and Linux
+
+The installer supports Apple silicon and Intel Macs, plus Linux x64 and Arm64. It downloads the matching archive, checks its SHA-256 digest, and installs the executable.
+
+```sh
+curl -fsS https://oddswire.io/downloads/cli/v0.1.0/install.sh -o oddswire-install.sh
+sh oddswire-install.sh
+~/.local/bin/oddswire version
+```
+
+The default install directory is `~/.local/bin`. Add it to your shell’s startup configuration so you can run `oddswire` by name, or run this in the current session.
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+oddswire
+```
+
+Set `ODDSWIRE_INSTALL_DIR` when running the installer to choose a different directory. Add that directory to `PATH` or use the full executable path.
+
+### Windows and manual installation
+
+Download the archive for your operating system and CPU. Compare its SHA-256 digest with the entry for that exact filename. Extract the archive and place the executable in a directory on your `PATH`. Run `oddswire version` to confirm the release. [CLI downloads](https://oddswire.io/cli) · [SHA-256 checksums](https://oddswire.io/downloads/cli/v0.1.0/SHA256SUMS)
+
+On Windows x64, extract the ZIP and run these commands from PowerShell. Run the first command from the download folder and the second from the extracted folder.
+
+```powershell
+Get-FileHash .\oddswire_0.1.0_windows_amd64.zip -Algorithm SHA256
+.\oddswire.exe version
+```
+
+For a manual checksum on macOS, use `shasum -a 256` followed by the archive filename. On Linux, use `sha256sum`.
+
+To reinstall, run the installer for the desired release or replace the executable with the verified archive’s binary. To uninstall, run `oddswire auth logout` for each profile you saved, then remove the executable from its install directory.
+
+## Connect a workspace
+
+1. Run `oddswire`. If prompted, press **Enter** to sign in and approve the CLI connection in your browser. You can also run `oddswire auth browser`.
+2. Connect as an owner or admin of a workspace with an active API key. The CLI uses the workspace’s existing key identity and limits through an expiring OAuth session saved in your system credential store.
+3. Return to the console. A valid saved sign-in opens the workspace automatically. The workspace name appears in the header. Use `oddswire auth status` to check the same identity from the shell.
+
+![Signed-in Oddswire console with fixture, odds, catalogue, and workspace actions](https://oddswire.io/marketing/cli/workspace.png)
+
+To use an existing API key, run `oddswire auth login` in an interactive terminal and enter the key at the hidden prompt. For a headless job, inject `ODDSWIRE_API_KEY` through your secret manager. Keep API keys out of command arguments, shell history, and logs. [Workspace API keys](https://oddswire.io/app/keys)
+
+Use `--profile NAME` to keep saved credentials separate. The `default` profile gives `ODDSWIRE_API_KEY` precedence over saved credentials. Named profiles use their own saved credentials. Include the same profile when opening the console, querying data, or signing out.
+
+```sh
+oddswire --profile research auth browser
+oddswire --profile research auth status
+oddswire --profile research
+```
+
+## Use the console
+
+Use the arrow keys or **Tab** and **Shift+Tab** to select a row, **Enter** to open it, and **/** to filter a list. Press **?** to see the current shortcuts, **Esc** to cancel or go back, and **q** from the main menu to return to your shell. Use **Page Up** and **Page Down** to scroll through longer lists, results, and odds boards. **Ctrl+C** exits the console.
+
+| Menu action | What it opens |
+| --- | --- |
+| **Live odds** | Select a bookmaker, sport, and event to open its current odds board. |
+| **Find fixtures** | Browse sports and their accessible bookmaker counts. Choose a sport to find current fixtures and their exact references. |
+| **Get odds** | Paste a fixture reference you already have and run a current odds lookup. |
+| **Sports catalogue** | Check published sports, API IDs, and the catalogue revision. |
+| **Bookmaker catalogue** | Look up published bookmaker names, regions, and API IDs. |
+| **Workspace usage** | Review credits, resets, and the minute request window. |
+| **Workspace coverage** | Inspect source states and how recently Oddswire observed coverage. |
+| **Entitlements** | Inspect the workspace’s current data grants and features. |
+| **Connect API key** | Save an existing key using a hidden prompt. |
+| **Command reference** | Open shell command help. |
+
+### Browse live odds
+
+1. Choose **Live odds**, select a bookmaker, then select a sport. The picker uses your current workspace delivery access. Press **r** on the bookmaker picker to reload access.
+2. Select an upcoming fixture. Press **n** for the next page when available, **/** to filter loaded fixtures, or **r** to reload the list. A fixture page can use one credit.
+3. The board opens a WebSocket stream for a verified fixture with stream access. When there is no verified stream, it opens one REST snapshot. A **Fixtures only** label means the CLI can show the bookmaker’s schedule for that sport.
+4. Read each market in its published units. Sportsbook odds and prediction contracts can use different units. Kalshi contracts show YES and NO bids and asks. The board shows the quote age and withholds expired quotes.
+
+| Odds board key | Action |
+| --- | --- |
+| **w** | Connect a fresh WebSocket stream when eligible. Stream messages use zero REST credits. |
+| **s** | Fetch one REST odds page for the selected fixture, up to one credit. |
+| **r** | Offer timed refresh. Press **Enter** to confirm up to six reads of the first odds page, with a 15-second wait after each completed read before requesting the next. The run may use up to six credits. |
+| **c** | Stop updates or disconnect. Timed refresh also stops on an error or when you leave the board. |
+| **a** | Check other bookmakers with access for this sport. Open a bookmaker with upcoming fixtures, or press **Esc** to return. Each check can use one credit. |
+| **m** | Open the bookmaker comparison. |
+
+The board labels **Live stream**, **Snapshot**, and **Timed refresh** separately. The fixture picker browses upcoming events. In-play data has separate platform availability and workspace access. [Current data](./datasets.mdx) · [WebSocket guide](./websocket.mdx)
+
+### Compare bookmakers
+
+1. Open a fixture’s odds board, then press **m**.
+2. Get the exact `fixture_ref` from **Find fixtures** or `oddswire fixtures list` for the same event and sport at a different bookmaker. Paste it and press **Enter**.
+3. If both books report the same reviewed fixture link, the comparison shows the verified pairing. If a reviewed link is missing, check the teams or participants, competition, and start time yourself. The console marks that pairing as manual. Conflicting reviewed links are rejected.
+4. Compare the current snapshot for each side. Match the market, period, line, settlement rules, and price units before comparing prices. Use **Tab** in a narrow window to switch books and **r** to refresh both sides. Each comparison or refresh can use up to four credits.
+
+## Command reference
+
+Run `oddswire --help` for the top-level list, or add `--help` to any command. The examples below read from the connected workspace.
+
+| Command | Function |
+| --- | --- |
+| `oddswire` | Open the interactive, full-screen console. |
+| `oddswire auth browser` | Approve an OAuth connection in your browser and save the workspace session for this profile. |
+| `oddswire auth login` | Validate an existing API key and save it to your system credential store for this profile. |
+| `oddswire auth status` | Show the active credential’s workspace, access mode, and metering status. |
+| `oddswire auth logout` | Remove the selected profile’s saved credentials from this machine. An environment key remains active until you remove it from the environment. Manage key rotation or revocation in the workspace. |
+| `oddswire account entitlements` | Show the workspace’s data grants, available features, and page-size limit. |
+| `oddswire account usage` | Show remaining, used, and reserved credits, reset times, and request-rate limits. |
+| `oddswire account coverage` | Show the workspace source coverage report, including observed state and timestamp where available. |
+| `oddswire catalogue sports` | List published sports and IDs after verifying your workspace. |
+| `oddswire catalogue bookmakers` | List published bookmakers, regions, and IDs after verifying your workspace. |
+| `oddswire fixtures list` | Read one page of current fixtures, optionally scoped by sport, bookmaker, or exact fixture reference. |
+| `oddswire odds get` | Read one page of current odds. Choose exactly one of `--fixture` and `--all-accessible`. |
+| `oddswire version` | Print the installed CLI build version. |
+| `oddswire help` | Show help for the CLI or a command path, such as `oddswire help odds get`. |
+| `oddswire completion bash` | Generate a Bash completion script. |
+| `oddswire completion zsh` | Generate a Zsh completion script. |
+| `oddswire completion fish` | Generate a Fish completion script. |
+| `oddswire completion powershell` | Generate a PowerShell completion script. |
+
+Help, version, and completion work without signing in. See `oddswire completion zsh --help` or the equivalent for your shell to enable and persist completion. Add `--no-descriptions` to a shell completion command to omit descriptions.
+
+### Fixture and odds filters
+
+| Flag | Applies to | Behavior |
+| --- | --- | --- |
+| `--sport ID` | Fixtures and odds | Filter by a published sport ID. Use `oddswire catalogue sports` for the IDs. |
+| `--bookmaker ID` | Fixtures and odds | Filter by a published bookmaker ID. Repeat the flag for each distinct ID, up to 32, subject to workspace limits. |
+| `--fixture REF` | Fixtures and odds | Filter by the exact `fixture_ref` returned by a fixture lookup. |
+| `--limit N` | Fixtures and odds | Request 1–100 results, subject to the workspace page-size limit. The API chooses the default when omitted. |
+| `--cursor CURSOR` | Fixtures and odds | Continue from the previous response with the same filters. |
+| `--all-accessible` | Odds | Request one page of odds from the accessible bookmaker scope, with any sport or bookmaker filters applied. |
+
+The seven sport IDs are `football` for association football (soccer), `formula-1`, `horse-racing`, `ufc`, `basketball`, `cricket`, and `tennis`. Use the workspace’s entitlements and coverage reports to see which bookmaker and sport pairs supply data to you.
+
+### Global options
+
+| Option | Behavior |
+| --- | --- |
+| `--help`, `-h` | Show usage, options, and subcommands. |
+| `--output table`, `--output json`, `--output tsv` | Choose a display format. Use `-o` as shorthand. Data commands default to table in a terminal and JSON when redirected or piped. |
+| `--profile NAME` | Use a credential profile. Defaults to `default`. Names are 1–48 letters, digits, underscores, or hyphens, starting with a letter or digit. |
+| `--timeout DURATION` | Set the API request deadline, from `1s` to `60s`. Defaults to `25s`. |
+| `--wide` | Include additional columns where available in table or TSV output. |
+| `--ascii` | Use ASCII borders and disable color in table output. Set `NO_COLOR=1` to disable color while preserving Unicode borders. |
+| `--debug` | Print HTTP status, elapsed time, and request ID on stderr. |
+
+## Script a lookup
+
+First check your workspace and fetch a page of real fixtures. Copy the complete `fixture_ref` from the table or JSON. This reference identifies the event within the bookmaker’s data. With the reference set in `FIXTURE_REF`, request odds.
+
+```sh
+oddswire account entitlements
+oddswire fixtures list --sport football --limit 10 --output table
+oddswire odds get --fixture "$FIXTURE_REF" --output json
+```
+
+You can also request one page across your accessible bookmaker scope for a sport.
+
+```sh
+oddswire odds get --all-accessible --sport tennis --limit 10 --output tsv
+```
+
+### Output and pagination
+
+- **Table** is for reading in the terminal. Use the displayed **Next page** command to keep the same filters and profile.
+- **JSON** writes the API v1 response envelope for fixture, odds, and account reads. It preserves exact IDs, decimal strings, `missing[]`, and `meta.next_cursor`. Catalogue and local commands such as `version` have CLI-specific schemas.
+- **TSV** writes a flat table and escapes literal backslashes, tabs, line breaks, and terminal controls. Coverage and pagination notes go to stderr.
+- Each command reads one page. When `meta.next_cursor` is present, pass it back unchanged with `--cursor` and the original filters, page size, and profile. If the API reports changed results during pagination, restart without the cursor.
+
+A successful fixture or REST odds page can use up to one credit. Account reads are free of data credits. Check `oddswire account usage` before retrying an interrupted data request.
+
+## Troubleshoot
+
+| Symptom | What to check |
+| --- | --- |
+| The shell cannot find `oddswire` | Check the install directory is on `PATH`. On macOS and Linux, try `~/.local/bin/oddswire version`. |
+| The console asks you to sign in | Run `oddswire auth status` with the same profile. Run `oddswire auth browser` again if the stored session expired. |
+| Browser sign-in stalls | Finish approval in the browser on the same machine as the CLI. The desktop flow uses a localhost callback. If the browser fails to open, open the address printed by `oddswire auth browser`. |
+| Credential store unavailable | Check that your system credential store is running and unlocked. On Linux desktops, enable a Secret Service keyring. On headless systems, use `ODDSWIRE_API_KEY` with the default profile. |
+| The wrong workspace opens | Check `--profile` and whether `ODDSWIRE_API_KEY` is set for the default profile. Confirm the identity with `oddswire auth status`. |
+| A bookmaker or sport is missing | Check `oddswire account entitlements`, then reload access in the console. Catalogue listings describe the platform. Entitlements and coverage describe your workspace. |
+| There are fixtures but no current prices | Check for **Fixtures only**, an empty schedule, or a source status. Use **Other books** to check upcoming fixtures for the same sport. Use a fresh fixture reference when the API rejects an old one. |
+| A request fails | Check the exit code and use `--debug` for the HTTP status and request ID. For a quota or rate limit, check your usage and reset time. |
+
+### Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Successful response. The result can be empty or partial, so inspect `missing[]` in JSON or the coverage notes in the table. |
+| `2` | Invalid input, option, or request. |
+| `3` | Sign-in required or access denied. |
+| `4` | Credit quota or request-rate limit. |
+| `5` | Other API error. |
+| `6` | Local or transport failure. |
+| `130` | Interrupted command. |
+
+When a command in JSON mode receives an API problem, it writes the problem object to stderr. Keep stdout and stderr separate when consuming results from a script. [API errors](./errors.mdx)

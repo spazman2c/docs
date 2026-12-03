@@ -7,6 +7,8 @@ Load your own API key into `ODDSWIRE_API_KEY` through your secret manager or a p
 
 ## Check access
 
+**Free.** Verify that the key can read your workspace access. Check the returned features and scope before you run a data request.
+
 ```sh
 : "${ODDSWIRE_API_KEY:?Load your API key privately}"
 printf 'header = "X-API-Key: %s"\n' "$ODDSWIRE_API_KEY" |
@@ -15,6 +17,8 @@ printf 'header = "X-API-Key: %s"\n' "$ODDSWIRE_API_KEY" |
 ```
 
 ## Find current fixtures
+
+**One credit per completed page.** Find a match and copy its full `fixture_ref` from the response.
 
 ```sh
 printf 'header = "X-API-Key: %s"\n' "$ODDSWIRE_API_KEY" |
@@ -26,12 +30,16 @@ The default checks every bookmaker your account can access for football. Set `sp
 
 ## Read current odds
 
+**One credit per completed page.** Set `FIXTURE_REF` to the full reference you copied. Inspect `data` for market, selection and price fields, and `missing[]` for coverage gaps.
+
 ```sh
+: "${FIXTURE_REF:?Set FIXTURE_REF to the exact reference from Find fixtures}"
 printf 'header = "X-API-Key: %s"\n' "$ODDSWIRE_API_KEY" |
   curl --config - --silent --show-error --fail-with-body --max-time 25 \
+    --get --data-urlencode "fixture=$FIXTURE_REF" \
     'https://api.oddswire.io/v1/odds'
 ```
 
-Optionally add `--get --data-urlencode "fixture=$FIXTURE_REF"`, using an exact `fixture_ref` from fixture discovery. Do not substitute an unscoped original ID.
+To browse current odds across your account scope, omit `--data-urlencode "fixture=$FIXTURE_REF"` and the reference check.
 
-Successful data pages cost one credit; errors and 304 are free. These commands do not retry or follow redirects. A network timeout can leave delivery uncertain; inspect usage before retrying. See [current data](/datasets) and [errors and credits](/errors).
+API errors and 304 responses are free of data credits. These commands do not retry or follow redirects. A network timeout can leave delivery uncertain; inspect usage before retrying. See [current data](/datasets) and [errors and credits](/errors).

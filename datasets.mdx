@@ -3,6 +3,16 @@ title: "Current data and response fields"
 description: "Read current fixtures and odds across the bookmakers your account can access."
 ---
 
+## Choose the request scope
+
+| Request | Scope to use |
+| --- | --- |
+| [Find fixtures](/reference/listFixtures) or [Get odds](/reference/listOdds) | These lists select your current account scope. Use `sport` and optional `bookmakers` to narrow it. Use the returned `fixture_ref` to select a single source fixture. |
+| [Get fixture details](/reference/getFixture) | Send the original fixture ID and an entitled `namespace`. |
+| Source-native discovery or retained data | Use the specific operation and entitled dataset for that source. Keep the provider IDs and apply only the filters documented for the operation. |
+
+Review [Check API access](/reference/getEntitlements) if you are unsure what your key can use. Catalogue listings, dataset permissions and current account-scope access can differ.
+
 ## Current sports
 
 Current requests and plan choices use only the following sport IDs:

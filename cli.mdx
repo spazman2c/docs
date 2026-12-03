@@ -3,7 +3,9 @@ title: "Oddswire CLI"
 description: "Install the Oddswire CLI, connect your workspace, browse and compare current odds, and automate fixture lookups."
 ---
 
-Use `oddswire` to open the full-screen console, or run a command directly for a table, JSON response, or TSV file. This guide covers the public CLI release v0.1.0.
+Use `oddswire` to find matches and read current odds from your terminal. [Install](#install), [connect a workspace](#connect-a-workspace), and [open your first match](#browse-live-odds). For scripting, jump to the [command reference](#command-reference).
+
+This guide covers the public CLI release v0.1.0. Have an Oddswire workspace with an active API key and current odds access for the bookmaker and sport you want to browse.
 
 ## Install
 
@@ -45,9 +47,11 @@ To reinstall, run the installer for the desired release or replace the executabl
 
 1. Run `oddswire`. If prompted, press **Enter** to sign in and approve the CLI connection in your browser. You can also run `oddswire auth browser`.
 2. Connect as an owner or admin of a workspace with an active API key. The CLI uses the workspace’s existing key identity and limits through an expiring OAuth session saved in your system credential store.
-3. Return to the console. A valid saved sign-in opens the workspace automatically. The workspace name appears in the header. Use `oddswire auth status` to check the same identity from the shell.
+3. Return to the console. A valid saved sign-in opens the workspace automatically. Use `oddswire auth status` to verify your workspace from the shell.
 
-![Signed-in Oddswire console with fixture, odds, catalogue, and workspace actions](https://oddswire.io/marketing/cli/workspace.png)
+![Oddswire CLI sign-in prompt with Continue in browser selected](https://oddswire.io/marketing/cli/sign-in.png)
+
+**1. Continue in browser.** Press **Enter** at this prompt. Return to the CLI after the approval succeeds.
 
 To use an existing API key, run `oddswire auth login` in an interactive terminal and enter the key at the hidden prompt. For a headless job, inject `ODDSWIRE_API_KEY` through your secret manager. Keep API keys out of command arguments, shell history, and logs. [Workspace API keys](https://oddswire.io/app/keys)
 
@@ -63,6 +67,39 @@ oddswire --profile research
 
 Use the arrow keys or **Tab** and **Shift+Tab** to select a row, **Enter** to open it, and **/** to filter a list. Press **?** to see the current shortcuts, **Esc** to cancel or go back, and **q** from the main menu to return to your shell. Use **Page Up** and **Page Down** to scroll through longer lists, results, and odds boards. **Ctrl+C** exits the console.
 
+### Browse live odds
+
+![Signed-in Oddswire console with Live odds selected and the workspace name in the header](https://oddswire.io/marketing/cli/workspace.png)
+
+**1. Workspace.** Check the name in the top-right corner. **2. Live odds.** Start here to choose a bookmaker, sport and match.
+
+1. **Open Live odds.** Confirm the workspace name in the header. Highlight **Live odds** and press **Enter**.
+2. **Choose a bookmaker and sport.** The picker uses current delivery access. **Fixtures only** means you can browse that schedule with your current access. Press **r** on the bookmaker picker to reload access.
+3. **Open a match.** Select an upcoming fixture and press **Enter** to see its odds. A fixture page can use one credit. Use **n** for the next page when available, **/** to filter loaded matches, or **r** to reload the list.
+4. **Read the odds board.** Check the status above the table. A verified stream appears as **Live stream**. When a verified stream is unavailable, the board opens a REST **Snapshot**, which can use one credit. Read the market, period, price unit and quote age together. Expired quotes are withheld.
+
+**If prices are missing**, check the source message and your workspace’s [coverage](/availability). Press **a** for **Other books** when it is offered. You can browse matches at accessible bookmakers for the same sport, then return with **Esc**. See [Troubleshoot](#troubleshoot) for expired sessions and fixture references.
+
+| Odds board key | Action |
+| --- | --- |
+| **w** | Connect a fresh WebSocket stream when eligible. Stream messages use zero REST credits. |
+| **s** | Fetch one REST odds page for the selected fixture, up to one credit. |
+| **r** | Offer timed refresh. Press **Enter** to confirm up to six reads of the first odds page, with a 15-second wait after each completed read before requesting the next. The run may use up to six credits. |
+| **c** | Stop updates or disconnect. Timed refresh also stops on an error or when you leave the board. |
+| **a** | Check other bookmakers with access for this sport. Open a bookmaker with upcoming fixtures, or press **Esc** to return. Each check can use one credit. |
+| **m** | Open the bookmaker comparison. |
+
+The fixture picker browses upcoming events. In-play data has separate platform availability and workspace access. Sportsbook prices and prediction contracts can use different units. Kalshi contracts show YES and NO bids and asks. [Current data](./datasets.mdx) · [WebSocket guide](./websocket.mdx)
+
+### Compare bookmakers
+
+1. Open a fixture’s odds board, then press **m**.
+2. Get the exact `fixture_ref` from **Find fixtures** or `oddswire fixtures list` for the same event and sport at a different bookmaker. Paste it and press **Enter**.
+3. If both books report the same reviewed fixture link, the comparison shows the verified pairing. If a reviewed link is missing, check the teams or participants, competition, and start time yourself. The console marks that pairing as manual. Conflicting reviewed links are rejected.
+4. Compare the current snapshot for each side. Match the market, period, line, settlement rules, and price units before comparing prices. Use **Tab** in a narrow window to switch books and **r** to refresh both sides. Each comparison or refresh can use up to four credits.
+
+### Console commands
+
 | Menu action | What it opens |
 | --- | --- |
 | **Live odds** | Select a bookmaker, sport, and event to open its current odds board. |
@@ -75,31 +112,6 @@ Use the arrow keys or **Tab** and **Shift+Tab** to select a row, **Enter** to op
 | **Entitlements** | Inspect the workspace’s current data grants and features. |
 | **Connect API key** | Save an existing key using a hidden prompt. |
 | **Command reference** | Open shell command help. |
-
-### Browse live odds
-
-1. Choose **Live odds**, select a bookmaker, then select a sport. The picker uses your current workspace delivery access. Press **r** on the bookmaker picker to reload access.
-2. Select an upcoming fixture. Press **n** for the next page when available, **/** to filter loaded fixtures, or **r** to reload the list. A fixture page can use one credit.
-3. The board opens a WebSocket stream for a verified fixture with stream access. When there is no verified stream, it opens one REST snapshot. A **Fixtures only** label means the CLI can show the bookmaker’s schedule for that sport.
-4. Read each market in its published units. Sportsbook odds and prediction contracts can use different units. Kalshi contracts show YES and NO bids and asks. The board shows the quote age and withholds expired quotes.
-
-| Odds board key | Action |
-| --- | --- |
-| **w** | Connect a fresh WebSocket stream when eligible. Stream messages use zero REST credits. |
-| **s** | Fetch one REST odds page for the selected fixture, up to one credit. |
-| **r** | Offer timed refresh. Press **Enter** to confirm up to six reads of the first odds page, with a 15-second wait after each completed read before requesting the next. The run may use up to six credits. |
-| **c** | Stop updates or disconnect. Timed refresh also stops on an error or when you leave the board. |
-| **a** | Check other bookmakers with access for this sport. Open a bookmaker with upcoming fixtures, or press **Esc** to return. Each check can use one credit. |
-| **m** | Open the bookmaker comparison. |
-
-The board labels **Live stream**, **Snapshot**, and **Timed refresh** separately. The fixture picker browses upcoming events. In-play data has separate platform availability and workspace access. [Current data](./datasets.mdx) · [WebSocket guide](./websocket.mdx)
-
-### Compare bookmakers
-
-1. Open a fixture’s odds board, then press **m**.
-2. Get the exact `fixture_ref` from **Find fixtures** or `oddswire fixtures list` for the same event and sport at a different bookmaker. Paste it and press **Enter**.
-3. If both books report the same reviewed fixture link, the comparison shows the verified pairing. If a reviewed link is missing, check the teams or participants, competition, and start time yourself. The console marks that pairing as manual. Conflicting reviewed links are rejected.
-4. Compare the current snapshot for each side. Match the market, period, line, settlement rules, and price units before comparing prices. Use **Tab** in a narrow window to switch books and **r** to refresh both sides. Each comparison or refresh can use up to four credits.
 
 ## Command reference
 

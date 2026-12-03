@@ -3,3 +3,108 @@
 #navbar a[href="https://oddswire.io/app"] * {
   color: #141416 !important;
 }
+
+/* The light accent in the Mint theme is also used on dark surfaces. */
+html.dark :is(#sidebar a[aria-current="page"], #table-of-contents-content a[aria-current="location"]) {
+  color: #def135;
+}
+
+html:not(.dark) :is(#sidebar a[aria-current="page"], #table-of-contents-content a[aria-current="location"]) {
+  color: #515900;
+}
+
+#content .oddswire-start-card [data-component-part="card-content-container"] {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+}
+
+#content .oddswire-start-card [data-component-part="card-title"] {
+  margin-top: 0;
+}
+
+#content .oddswire-start-card [data-component-part="card-content"] {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+html.dark #content .oddswire-start-card [data-component-part="card-icon"] > svg {
+  background-color: #def135;
+}
+
+html:not(.dark) #content .oddswire-start-card [data-component-part="card-icon"] > svg {
+  background-color: #515900;
+}
+
+/* Crop the released terminal captures to their controls. Captions carry the
+   instructions in HTML and Markdown; the original images remain zoomable. */
+#content[data-page-href="/cli"] :is(p, span[data-as="p"]):has(img[src$="/marketing/cli/sign-in.png"]),
+#content[data-page-href="/cli"] :is(p, span[data-as="p"]):has(img[src$="/marketing/cli/workspace.png"]) {
+  display: block;
+  position: relative;
+  aspect-ratio: var(--cli-crop-ratio);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0.65rem;
+  background: #151923;
+}
+
+#content[data-page-href="/cli"] :is(p, span[data-as="p"]):has(img[src$="/marketing/cli/sign-in.png"]) {
+  --cli-crop-ratio: 684 / 152;
+  --cli-image-width: 150.73%;
+  --cli-image-left: -25.73%;
+  --cli-image-top: -138.16%;
+  --cli-first-x: 4%;
+  --cli-first-y: 72%;
+}
+
+#content[data-page-href="/cli"] :is(p, span[data-as="p"]):has(img[src$="/marketing/cli/workspace.png"]) {
+  --cli-crop-ratio: 1012 / 232;
+  --cli-image-width: 101.88%;
+  --cli-image-left: -0.99%;
+  --cli-image-top: -2.16%;
+  --cli-first-x: 80%;
+  --cli-first-y: 10%;
+}
+
+#content[data-page-href="/cli"] img:is([src$="/marketing/cli/sign-in.png"], [src$="/marketing/cli/workspace.png"]) {
+  position: absolute;
+  inset: var(--cli-image-top) auto auto var(--cli-image-left);
+  width: var(--cli-image-width);
+  max-width: none;
+  height: auto;
+  margin: 0;
+}
+
+#content[data-page-href="/cli"] :is(p, span[data-as="p"]):has(img:is([src$="/marketing/cli/sign-in.png"], [src$="/marketing/cli/workspace.png"]))::before,
+#content[data-page-href="/cli"] :is(p, span[data-as="p"]):has(img[src$="/marketing/cli/workspace.png"])::after {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(1.1rem, 3.5vw, 1.45rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #def135;
+  box-shadow: 0 0 0 2px #151923;
+  color: #151923;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+#content[data-page-href="/cli"] :is(p, span[data-as="p"]):has(img:is([src$="/marketing/cli/sign-in.png"], [src$="/marketing/cli/workspace.png"]))::before {
+  content: "1" / "";
+  left: var(--cli-first-x);
+  top: var(--cli-first-y);
+}
+
+#content[data-page-href="/cli"] :is(p, span[data-as="p"]):has(img[src$="/marketing/cli/workspace.png"])::after {
+  content: "2" / "";
+  left: 17%;
+  top: 64%;
+}

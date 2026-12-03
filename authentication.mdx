@@ -19,7 +19,7 @@ Start with `GET /v1/account/entitlements`. It is free, even without data credits
 
 ## Try a request in the reference
 
-Open [Check API access](/reference/getEntitlements), select **Try it**, enter your `X-API-Key` and send the request. Use a namespace returned by that response for fixture and odds requests. The tester sends real requests through Mintlify’s request proxy to `https://api.oddswire.io`. It does not sign in to your workspace or activate access.
+Open [Check API access](/reference/getEntitlements), select **Try it**, enter your `X-API-Key` and send the request. For current fixtures and odds, open [Find fixtures](/reference/listFixtures) or [Get odds](/reference/listOdds). These routes use your account’s current bookmaker scope. When a route such as [Get fixture details](/reference/getFixture) requires `namespace`, choose a dataset from your entitlements. See [request scopes](/datasets#choose-the-request-scope). The tester sends real requests through Mintlify’s request proxy to `https://api.oddswire.io`. It does not sign in to your workspace or activate access.
 
 The browser may remember the key between pages and visits. Use a private device and clear the saved authorization when finished. Data requests follow the usual credit rules; the access check is free. Requests run when you send them.
 

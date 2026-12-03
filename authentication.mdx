@@ -11,20 +11,40 @@ New accounts start with **no API or Terminal data access and no credit allocatio
 
 ## Authenticate HTTP requests
 
-An owner or admin can create, rotate or revoke account-owned keys in [API keys](https://oddswire.io/app/keys). The account has a one-active-key cap. A new raw key is shown once; store it privately. Rotation replaces the old key. Revoked keys must not be reused.
+An owner or admin can create, rotate or revoke account-owned keys in [API keys](https://oddswire.io/app/keys). The account has a one-active-key cap. A new raw key is shown once. Store it privately. Rotation replaces the old key. Revoked keys must not be reused.
 
 Send exactly one `X-API-Key` header to `https://api.oddswire.io`. Enter your key only in the API reference’s authorization field or your own private application configuration. Never put credentials in URLs, published code, chat or email. Do not send both a data key and a session token. A data key cannot manage account membership, create other keys or operate billing.
 
-Start with `GET /v1/account/entitlements`. It is free, even without data credits, and tells you the account's current `namespaces` and `features`. An empty scope is a valid access result, not an instruction to try a different namespace. Data requests require the corresponding scope and allocation.
+Start with `GET /v1/account/entitlements`. It is free, even without data credits, and tells you the account's current `namespaces` and `features`. An empty scope means the workspace has no grants for this key. Data requests require the corresponding scope and allocation.
 
 ## Try a request in the reference
 
-Open [Check API access](/reference/getEntitlements), select **Try it**, enter your `X-API-Key` and send the request. For current fixtures and odds, open [Find fixtures](/reference/listFixtures) or [Get odds](/reference/listOdds). These routes use your account’s current bookmaker scope. When a route such as [Get fixture details](/reference/getFixture) requires `namespace`, choose a dataset from your entitlements. See [request scopes](/datasets#choose-the-request-scope). The tester sends real requests through Mintlify’s request proxy to `https://api.oddswire.io`. It does not sign in to your workspace or activate access.
+<Frame caption="The API reference tester with its authorization field empty.">
+  <div className="workspace-guide-image">
+    <img src="/images/integration/api-access-tester.jpg" alt="Check API access request showing the entitlements route, empty X-API-Key field, and Send button." />
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "52%", top: "8%" }}>1</span>
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "44%", top: "73%" }}>2</span>
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "83%", top: "8%" }}>3</span>
+  </div>
+</Frame>
 
-The browser may remember the key between pages and visits. Use a private device and clear the saved authorization when finished. Data requests follow the usual credit rules; the access check is free. Requests run when you send them.
+1. **Check API access.** Confirm the request is `GET /v1/account/entitlements`.
+2. **X-API-Key.** Enter your own workspace key in the private authorization field.
+3. **Send.** Run the free request and inspect the returned scope.
+
+Open [Check API access](/reference/getEntitlements) and select **Try it** to see this form. The response preview describes the schema until you send a request. For current fixtures and odds, open [Find fixtures](/reference/listFixtures) or [Get odds](/reference/listOdds). These routes use your account’s current bookmaker scope. When a route such as [Get fixture details](/reference/getFixture) requires `namespace`, choose a dataset from your entitlements. See [request scopes](/datasets#choose-the-request-scope). The tester sends real requests through Mintlify’s request proxy to `https://api.oddswire.io`. It does not sign in to your workspace or activate access.
+
+The browser may remember the key between pages and visits. Use a private device and clear the saved authorization when finished. The access check is free. Fixture and odds requests follow the standard credit rules.
 
 Manage account settings, members, keys and billing in [your workspace](https://oddswire.io/app). You do not need a workspace session token to use the data API reference. API and Terminal remain separate product scopes.
 
 ## Access problems
 
-A 401 means the header credential is missing, invalid, expired or revoked. A 403 means the authenticated request is not permitted. A 402 can mean no data allocation or exhausted included credits. Use [Errors and credits](/errors) and contact support with the request ID; never send the credential itself.
+| What you see | What to check |
+| --- | --- |
+| 401 | The header key may be missing, invalid, expired or revoked. Check the active key and try the free access check. |
+| 403 | The key authenticated. Check the required feature, role, dataset or source permissions. |
+| 402 | Check the credit allocation and remaining balance in [Usage](/usage). |
+| 200 with limited scope | Use the returned scope and confirm any outstanding access in [Coverage](https://oddswire.io/app/coverage). |
+
+If you need help, share the request ID and operation through [Support](/support). Keep your key private. [Full error reference](/errors)

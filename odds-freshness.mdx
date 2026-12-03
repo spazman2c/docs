@@ -1,22 +1,31 @@
 ---
 title: "Odds freshness versus price changes"
-description: "Understand when a price was changed, confirmed and delivered."
+description: "Use source confirmation and expiry to decide whether a quote is current."
 ---
 
-A price can stay unchanged while the source confirms it repeatedly. A useful odds feed preserves both the price-change clock and the confirmation clock.
+An unchanged quote can be confirmed repeatedly. Keep the original price-change, confirmation and delivery clocks so a delayed message cannot make an old price look fresh.
 
 ## Follow three clocks
 
-Suppose a source price changes at 12:00, is successfully confirmed at 12:03, and is delivered to an application at 12:03:02. The change age is three minutes. Confirmation age is two seconds. Delivery time describes transport to the consumer.
+```mermaid
+flowchart TD
+    Change["Price changes"]
+    Confirm["Source confirms the quote"]
+    Deliver["API delivers a response or frame"]
+    Change -->|"An unchanged price can be confirmed again"| Confirm
+    Confirm -->|"Delivery carries the existing evidence"| Deliver
+```
 
-Treating change age as freshness would mark this unchanged price as old. Treating delivery time as source freshness would make a delayed replay appear new. Keep the clocks attached to the original evidence.
+| Clock | Tells you |
+| --- | --- |
+| Change time | When the value moved, if that evidence is available. |
+| Confirmation time | When the source last verified the quote. Read `evidence.confirmed_at` on current REST odds, or use the original receive time when confirmation is absent. |
+| Delivery time | When the response or frame was sent. Use it for delivery diagnostics. |
 
 ## Use explicit state
 
-A subsequent suspension must fence the preceding active quote. Consumers should not replace unavailable or suspended evidence with an older price because it looks complete.
+Before displaying a price, check its active state and `fresh_until` or the applicable feed freshness limit. Withdraw the prior quote when new evidence suspends or removes it. A heartbeat, page refresh or reconnect cannot update the original source clock.
 
 ## Build the decision into your application
 
-Read age and state alongside the price, handle missing reasons, and preserve original timestamps in history. Continuous coverage requires separate measurement.
-
-See [data conventions](https://docs.oddswire.io/data) and [comparison checks](https://oddswire.io/guides/comparing-odds-safely). The [no-vig calculator](https://oddswire.io/tools/no-vig-calculator) can demonstrate arithmetic independently of a live feed.
+Keep the native quote identity and timestamps attached to each value. Age the quote as time passes, even if the viewer pauses, and display an unavailable state after expiry or loss of source confirmation. Evaluate freshness again before comparing or calculating. [Price units and coverage](/data#freshness-and-missing-coverage) · [WebSocket recovery](/websocket#apply-state-safely)

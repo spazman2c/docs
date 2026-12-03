@@ -1,24 +1,37 @@
 ---
 title: "How to handle missing odds data in an API"
-description: "Handle partial results, missing prices and incomplete markets."
+description: "Use coverage reasons and quote state to recover partial or empty results."
 ---
 
-An odds response can contain useful prices and missing coverage at the same time. Inspect both before treating a market as complete.
+A successful odds response can contain prices and missing coverage at the same time. Read the rows, whole-request coverage and reasons before using the prices.
 
 ## Partial results are meaningful
 
-An application might receive home and away prices while the draw is unavailable. A list of prices alone does not tell the caller whether this is a two-outcome market or an incomplete three-outcome offer.
+```mermaid
+flowchart TD
+    Read["Read data, missing and meta.bookmakers"]
+    Read --> Scope{"What is absent?"}
+    Scope -->|"Access or scope"| Access["Check entitlements and the selected filters"]
+    Scope -->|"Exact fixture needed"| Fixture["Discover the bookmaker fixture and pass fixture_ref"]
+    Scope -->|"Source or quote unavailable"| Reason["Show the reason and withhold affected prices"]
+```
+
+Use the rows that meet your feature’s eligibility checks. For a calculation that needs a complete outcome set, verify the full market and settlement identity before using the prices.
 
 ## Preserve the reason
 
-A source can be uncollected, unavailable, stale, suspended, denied, or incompatible with a reviewed comparison. These states call for different decisions. Display missing coverage explicitly and withhold calculations that require a complete vector.
+| Coverage or response state | What to show or do |
+| --- | --- |
+| Access denied | Check [entitlements](/reference/getEntitlements) and the workspace’s [Coverage](https://oddswire.io/app/coverage). |
+| `fixture_selection_required` | Select an exact `fixture_ref` from the affected bookmaker using [Find fixtures](/reference/listFixtures). |
+| Empty schedule or no matching rows | Check sport, bookmaker and fixture filters. Leave the affected scope empty when there is no eligible data. |
+| Stale, suspended or unavailable | Withhold the affected price. Show the reason and keep the original confirmation time where available. |
+| Incompatible or insufficient reference | Display the exclusion reason. Continue only with operations that can use the available evidence. |
 
 ## Keep control reads separate
 
-Read coverage and entitlement information before issuing a large data query. On the current contract, account/control reads and errors are free. A completed canonical data page costs one credit, including an empty result. Empty native fixture pages and native odds pages without eligible records are free; eligible nonempty native pages cost one credit. Follow the [credit and error rules](https://docs.oddswire.io/errors).
+Use the free [access check](/reference/getEntitlements) and [coverage check](/reference/getAccountCoverage) before widening a metered query. A completed canonical page can use a credit even when it is empty. See [credit rules](/errors#credits-and-uncertain-delivery) for native pages and uncertain delivery.
 
 ## Check your implementation
 
-Exercise empty and partial responses, expired quotes, and suspended markets. Use the documented native identity fields and retain missing reasons through your own interface.
-
-Read the [odds reference](https://docs.oddswire.io/reference/listOdds), [settlement guide](https://oddswire.io/guides/comparing-odds-safely), and [freshness article](/odds-freshness).
+Verify empty and partial responses, stale quotes, suspensions, and a paginated response that changes during traversal. Keep `missing[]` reasons even when you can display some rows. [Odds fields](/reference/listOdds) · [Freshness](/odds-freshness)

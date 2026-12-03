@@ -1,43 +1,94 @@
 ---
 title: "Python quick start"
-description: "Read current account fixtures and odds with the Python standard library."
+description: "Make a free access check and read fixture-scoped odds with Python’s standard library."
 ---
 
-Set your own `ODDSWIRE_API_KEY` privately. This example makes one free access request. Set `ODDSWIRE_RUN_DATA=1` when ready to make the two data requests.
+Use Python 3.9 or later and load your own `ODDSWIRE_API_KEY` privately. Save the script as `oddswire_quickstart.py`.
+
+## Run the free access check
+
+```sh
+python3 oddswire_quickstart.py
+```
+
+The default run reads entitlements only. It prints the features returned for this key.
+
+## Request fixtures and odds
+
+```sh
+ODDSWIRE_RUN_DATA=1 ODDSWIRE_SPORT=football python3 oddswire_quickstart.py
+```
+
+This run requests one fixture page and, when a reference is returned, one odds page. Budget up to two credits. Change `ODDSWIRE_SPORT` to a [supported sport](/datasets#current-sports) you can access. In an application, choose the reference for the intended fixture from the results.
+
+## Copy the script
 
 ```python
 import json
 import os
+from urllib.error import HTTPError
+from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+
 
 class NoRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
 
-key = os.environ["ODDSWIRE_API_KEY"]
-if not key or any(c in key for c in "\r\n"):
-    raise ValueError("Load a valid API key privately")
+
+key = os.environ.get("ODDSWIRE_API_KEY", "")
+if not key or any(ch in key for ch in "\r\n"):
+    raise SystemExit("Load a valid Oddswire API key privately")
+
 opener = build_opener(NoRedirects())
 
-def get_page(path):
-    req = Request("https://api.oddswire.io" + path, headers={"X-API-Key": key})
-    with opener.open(req, timeout=25) as response:
-        raw = response.read(2 * 1024 * 1024 + 1)
-        if len(raw) > 2 * 1024 * 1024:
-            raise ValueError("Response exceeds the size limit")
-        return json.loads(raw)
 
-print(get_page("/v1/account/entitlements"))
-if os.environ.get("ODDSWIRE_RUN_DATA") == "1":
-    fixtures = get_page("/v1/fixtures")
-    print("Bookmakers:", fixtures["meta"]["bookmakers"])
-    print("Fixture rows:", len(fixtures["data"]))
-    print("Missing:", fixtures["missing"])
-    odds = get_page("/v1/odds")
-    print("Odds rows:", len(odds["data"]))
-    print("Missing:", odds["missing"])
+def get_page(path, filters=None):
+    url = "https://api.oddswire.io" + path
+    if filters:
+        url += "?" + urlencode(filters)
+    request = Request(url, headers={"X-API-Key": key})
+    try:
+        with opener.open(request, timeout=25) as response:
+            limit = 2 * 1024 * 1024
+            raw = response.read(limit + 1)
+            if len(raw) > limit:
+                raise ValueError("Response exceeds the size limit")
+            return json.loads(raw)
+    except HTTPError as error:
+        request_id = error.headers.get("X-Request-ID", "unavailable")
+        raise SystemExit(f"HTTP {error.code}. Request ID {request_id}") from None
+
+
+def main():
+    access = get_page("/v1/account/entitlements")
+    if not access["data"]:
+        raise SystemExit("No entitlement record returned")
+    print("Workspace features:", access["data"][0].get("features", []))
+
+    if os.environ.get("ODDSWIRE_RUN_DATA") != "1":
+        return
+
+    sport = os.environ.get("ODDSWIRE_SPORT", "football")
+    fixtures = get_page("/v1/fixtures", {"sport": sport})
+    print("Fixtures:", len(fixtures["data"]), "Missing:", fixtures["missing"])
+
+    ref = next(
+        (item["fixture_ref"] for item in fixtures["data"] if item.get("fixture_ref")),
+        None,
+    )
+    if ref is None:
+        print("No fixture reference returned. Check coverage before requesting odds.")
+        return
+
+    odds = get_page("/v1/odds", {"fixture": ref})
+    print("Odds rows:", len(odds["data"]), "Missing:", odds["missing"])
+
+
+if __name__ == "__main__":
+    main()
 ```
 
-Both data calls check every authorized bookmaker for football by default. `sport` selects another sport in your plan. To filter odds to a source fixture, URL-encode its exact `fixture_ref` as `fixture`.
+## Read the result
 
-A successful data page costs one credit. Follow `meta.next_cursor` with the same filters for more records; restart after 409. No automatic retry occurs. Preserve decimal strings, original identities and freshness times. Read [current data](/datasets) and [errors and credits](/errors).
+A successful access check can return an empty feature list. A fixture page without a reference stops the script before the odds request. Preserve string prices and original IDs when processing the returned rows. Use [response fields](/datasets), [freshness](/odds-freshness), and [errors and credits](/errors) to handle pagination and recovery.

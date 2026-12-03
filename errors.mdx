@@ -9,12 +9,12 @@ HTTP responses use typed pages or structured problem objects. Read `data`, `miss
 
 | Status | Meaning and next step |
 | --- | --- |
-| 200 / 201 | Inspect the returned page, missing coverage and current state. An empty data page can be a valid result. |
+| 200 / 201 | Read `data`, `missing[]` and `meta` together. Follow the [missing-data guide](/missing-odds-data) when a successful page is empty or partial. |
 | 304 | No response body. Reuse only the cached representation for the same query and ETag; do not parse a JSON body. |
 | 400 / 422 | Fix the named `invalid_params` or narrow the request. Retrying unchanged input will not help. |
 | 401 | Check the header key or session. It may be missing, invalid, expired or revoked. |
-| 403 | The current role, feature, namespace or source-purpose access does not permit this request. Signup is not a grant. |
-| 402 | No data allocation or insufficient included credits. Inspect free usage/entitlements; overage is disabled. |
+| 402 | Check the allocation and remaining credits in [Usage](/usage). Overage is disabled. |
+| 403 | Check the required role, feature, source permissions or dataset scope. Start with [Check API access](/reference/getEntitlements). |
 | 409 | Query/cursor or mutation state changed. Explicitly restart a read traversal, or reconcile the existing mutation request ID. |
 | 410 | The requested resource or access period has expired. Check the response detail and contact support if needed. |
 | 429 | A separate abuse/rate window applied. Read `Retry-After` and decide when to try again. |
@@ -23,6 +23,13 @@ HTTP responses use typed pages or structured problem objects. Read `data`, `miss
 A problem includes `code`, `request_id`, `detail`, `invalid_params` and `missing`. Report the operation and request ID to support. Do not send keys, bearer tokens or raw private customer data.
 
 ## Credits and uncertain delivery
+
+| If the client sees | Before sending another request |
+| --- | --- |
+| An HTTP problem | Read `code`, `detail` and `request_id`. Correct the input, credential, scope or quota issue first. |
+| A timeout or disconnect | Look up the request in [Usage](/usage). Delivery may have completed. |
+| A changed cursor | Start a new traversal without the old cursor if you still need the results. |
+| A 304 | Reuse the matching representation with its original evidence and expiry. |
 
 Completed canonical data pages cost one included credit, including empty and insufficient results. This applies to the [current fixture and odds lists](/endpoints). Native fixture pages with no fixtures and native odds pages with no eligible records are free; nonempty eligible native pages cost one credit. Account/control/coverage requests, errors, 304 responses and WebSocket messages are free. This does not allocate any credits to a new account.
 
@@ -38,6 +45,6 @@ For an identical query, you may send the previous `ETag` as `If-None-Match`. A 3
 
 When `meta.next_cursor` is nonempty, pass it unchanged as `cursor` with the same filters and any namespace used by the original request. Follow pages explicitly, set your own page/row limit, and stop on errors or repeated cursors. Each completed data page may cost a credit. An empty cursor ends traversal; do not fabricate one.
 
-A 409 means the cursor no longer matches current query/authority/data semantics. Start a fresh traversal only after deciding that is appropriate. Metadata or coverage changes must not be hidden by silently continuing an old result set.
+A cursor-related 409 means the cursor no longer matches the current query, access or data. Start a fresh traversal only after deciding that is appropriate. Metadata or coverage changes must not be hidden by silently continuing an old result set.
 
 For management operations that accept a UUID `request_id`, preserve that ID and identical input when reconciling an uncertain mutation. Do not create a new billing request ID to recover from a lost response. Use the existing saved action or contact support if recovery remains unavailable.

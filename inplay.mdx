@@ -1,12 +1,21 @@
 ---
 title: "In-play availability"
-description: "Check whether live markets are available before requesting them."
+description: "Distinguish pregame updates, live markets and streaming access."
 ---
 
-Customer in-play data is not currently available. **Pregame prices can still update continuously without the In-play option.** In-play means markets after a match starts, not faster pregame refreshes. Selecting In-play in a plan estimate does not enable a live feed.
+Current customer coverage is pregame. Check [Availability and coverage](/availability) for the product status and [Coverage](https://oddswire.io/app/coverage) for your workspace scope.
 
-Check account [Coverage](https://oddswire.io/app/coverage) and the source's `inplay.mode` before using a live filter. A live request also needs explicit in-play permission; WebSocket access alone does not provide it.
+## Read the event phase
 
-Fixture phase and price state are different. A suspension is not proof that a match started or ended, and reaching scheduled kickoff is not proof of a live source update. Scores, game clocks and results are not included by the odds endpoints.
+| You see | What it means |
+| --- | --- |
+| Pregame prices update | The source is confirming available prices before the event starts. |
+| Market suspended | An affected price is unavailable. Continue to use the original confirmation and expiry. |
+| The scheduled kickoff passes | Check the source’s actual event phase and market status. |
+| In-play is selected in an estimate | The estimate includes that option. The feed requires separate access and delivery support. |
 
-Use [availability](/availability) for current feature status and [data conventions](/data) for freshness and missing coverage. Contact [support](mailto:admin@oddswire.io) with your required sport and market before building a live-data dependency.
+In-play markets follow a match after it starts. Receipt of a WebSocket update describes the delivery method. Source availability, event phase and quote state remain separate checks.
+
+## Check access before filtering live markets
+
+Check the source’s `inplay.mode`, the currently supported markets and your explicit permissions. Scores, game clocks and results are outside the odds endpoints’ published scope. If a live market is unavailable, show that state and keep its former pregame price out of the current view. [Handle missing data](/missing-odds-data) · [Talk to Support](/support)

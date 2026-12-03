@@ -1,12 +1,26 @@
 ---
 title: "Client libraries"
-description: "Integrate using standard HTTP tools and the downloadable API contract."
+description: "Choose a supported tool or generate an integration from Oddswire’s published contract."
 ---
 
-The public quick starts use [cURL](/quickstart-curl), the [Python standard library](/quickstart-python) and [Node.js fetch](/quickstart-typescript). No Oddswire package installation is required.
+Start with a supported HTTP quick start, the standalone CLI, or the published contract for your runtime.
 
-Official Python and TypeScript packages are not currently published on PyPI or npm. Do not install a similarly named package assuming it is an official Oddswire client. If support supplies a client artifact, use the instructions supplied with that version.
+## Choose a tool
 
-You can generate a client from the [customer OpenAPI contract](/openapi.json). Configure `https://api.oddswire.io`, keep keys in headers, preserve decimal strings and `missing[]`, and avoid automatic retries of uncertain metered requests.
+| Your goal | Start here |
+| --- | --- |
+| Inspect a request from a shell | [cURL](/quickstart-curl) |
+| Use Python’s standard library | [Python quick start](/quickstart-python) |
+| Use Node.js fetch | [TypeScript quick start](/quickstart-typescript) |
+| Browse, compare and script from the terminal | [Oddswire CLI](/cli) |
+| Generate a typed REST client | [OpenAPI contract](/openapi.json) |
+| Read stream frames and commands | [AsyncAPI contract](/asyncapi.json) and [WebSocket schema](/websocket.schema.json) |
+| Connect a supported AI assistant | [MCP setup](/mcp-client) |
 
-To connect ChatGPT, Claude or another assistant, use the [hosted MCP server](/mcp-client). It does not require installing an SDK.
+Ask [Support](/support) about official Python or TypeScript SDK availability and versioned artifacts. The public CLI has its own [versioned downloads](https://oddswire.io/cli).
+
+## Configure generated clients
+
+Point the REST client at `https://api.oddswire.io` and send the key in `X-API-Key`. Configure deadlines and explicit pagination. Keep native IDs, decimal values, `missing[]` and quote evidence intact.
+
+Review generated redirect and retry defaults before attaching a key, especially when delivery can be metered. Test the [free access check](/reference/getEntitlements) before running data requests. [Authentication](/authentication) · [Credits and recovery](/errors)

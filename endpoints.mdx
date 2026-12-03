@@ -1,33 +1,42 @@
 ---
 title: "API overview"
-description: "Find current fixtures and request current odds with your API key."
+description: "Check access, discover a fixture, and read its current odds from Oddswire."
 ---
 
-Base URL: `https://api.oddswire.io`. Authenticate with your own `X-API-Key` header.
+Send HTTPS requests to `https://api.oddswire.io` with your workspace’s `X-API-Key` header. Make the free access check first, then use a fixture reference from discovery to request the corresponding odds.
 
 ## Try three requests
 
-1. **Check access · free.** Open [Check API access](/reference/getEntitlements), enter your API key and press **Send**. Check which features and scopes the key can use.
-2. **Find a match · one credit per completed page.** Open [Find fixtures](/reference/listFixtures) and choose a sport. Leave the bookmaker filter blank to search your current account scope. Copy the full `fixture_ref` for the match you want.
-3. **Read odds for that match · one credit per completed page.** Open [Get odds](/reference/listOdds), paste the reference into `fixture` and press **Send**. Inspect the returned market, price unit and confirmation time.
+```mermaid
+flowchart TD
+    Access["1. Check API access · free"]
+    Fixtures["2. Find fixtures · one credit per completed page"]
+    Odds["3. Get odds · one credit per completed page"]
+    Access -->|"Check current grants"| Fixtures
+    Fixtures -->|"Copy fixture_ref into fixture"| Odds
+```
 
-The current fixture and odds lists use account scope. Use a dataset only when an operation requires `namespace`. `meta.bookmakers` reports the entire source scope, including bookmakers absent from the current page. Read `missing[]` for unavailable data and use `meta.next_cursor` to continue. [Request scopes](/datasets#choose-the-request-scope) · [Credits and errors](/errors)
+| Step and request | What to look for |
+| --- | --- |
+| 1. [Check API access](/reference/getEntitlements) | A successful response confirms the key works. Use `data[0].features` and `data[0].namespaces` to see the granted scope. |
+| 2. [Find fixtures](/reference/listFixtures) | Choose a supported sport and copy the match’s full `fixture_ref`. Leave `bookmakers` empty to search your account’s accessible books. |
+| 3. [Get odds](/reference/listOdds) | Paste the reference into `fixture`. Read the market, period, price unit and original confirmation time. |
+
+Use **Try it** on a reference page to open the request form. Only **Send** runs the request. Each completed fixture or odds page uses one credit, including an empty result. [Authentication](/authentication#try-a-request-in-the-reference) · [Credits and errors](/errors)
+
+Current fixture and odds list requests use account scope. Supply a dataset only for operations that require `namespace`. After each response, inspect `missing[]` for gaps, `meta.bookmakers` for whole-request coverage, and `meta.next_cursor` for another page. [Request scopes](/datasets#choose-the-request-scope)
 
 ## Integrate
 
-Use the [cURL](/quickstart-curl), [Python](/quickstart-python) or [TypeScript](/quickstart-typescript) quick start. Request fields and responses belong in the [API reference](/reference/listFixtures); [current data](/datasets), [authentication](/authentication), [credits](/errors) and [freshness](/odds-freshness) are explained in the integration guides.
-
-Your account permissions and credit rules apply. Requests never activate access or start collection.
+| If you want to | Start with |
+| --- | --- |
+| Run requests from a terminal | [cURL quick start](/quickstart-curl) or the [Oddswire CLI](/cli) |
+| Fetch a page from your app | [Python](/quickstart-python) or [TypeScript](/quickstart-typescript) |
+| Follow authorized price updates | [WebSocket protocol](/websocket) |
+| Process signed alert deliveries | [Signed alert webhooks](/webhooks) |
 
 ## Supported bookmakers
 
-`GET /v1/bookmakers` lists every active entry in the live platform catalogue,
-including offline collectors. Each entry separates current operational/degraded/
-offline/unknown status and observed coverage from your account entitlement.
-Use `GET /v1/bookmakers?status=active` to hide offline and unknown entries.
-No namespace is needed; an older namespace parameter does not narrow this default
-list. `scope=namespace` explicitly selects the original dataset-scoped contract.
-This authenticated discovery request is free and never starts collection or grants
-source access. String catalogue IDs stay strings; `source_id` is null where the
-adapter has no registered numeric source identity. Expired telemetry is unknown,
-and expired coverage is removed.
+[`GET /v1/bookmakers`](/reference/listSources) is free and requires authentication. By default it lists active entries in the public catalogue, including bookmakers with inactive or unknown collector status. Use `status=active` to see operational entries. Inspect the coverage and entitlement fields for what the account can read.
+
+The default directory uses string catalogue IDs. `source_id` can be null if the adapter has no registered numeric source. Use `scope=namespace` only for the documented dataset-scoped directory. Expired telemetry becomes unknown and expired coverage is withheld.

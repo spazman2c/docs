@@ -1,36 +1,37 @@
 ---
 title: "Prices, coverage and fair values"
-description: "Read source identity, units, freshness and explicit missing data correctly."
+description: "Read original price units, scope, freshness and fair-value results correctly."
 ---
 
-For current deployment and access limits, read [Current availability](/availability).
-
-Every data request names a namespace. Canonical bulk odds also requires a `fixture` or `competition` filter. Discover fixtures and sources inside that namespace; never join different datasets merely because numeric IDs match. `books` contains **source/region IDs**, not brand slugs. Correlated brands in the same feed family do not become independent sharp references.
+Read the price together with its source identity, market terms and original confirmation. Start with [Availability and coverage](/availability) to check what the account can use.
 
 ## Current data
 
-The [fixture and odds tester](/endpoints) is preconfigured for the current feed and standard response view. Use a fixture ID returned by discovery. Check `state`, `value`, `evidence.fresh_for_live_use` and the original `evidence.confirmed_at` before using a price. Source, player, fee and settlement verification fields remain explicit.
+The current [Find fixtures](/reference/listFixtures) and [Get odds](/reference/listOdds) requests use your account’s bookmaker scope. To select one source fixture, copy `fixture_ref` from discovery and pass it as `fixture`. Some operations, including [Get fixture details](/reference/getFixture) and [Get fair-value reference](/reference/getFair), require an explicit `namespace`. [Choose the request scope](/datasets#choose-the-request-scope)
 
 ## Quote identity and units
 
-Preserve `quote_key`, native fixture/offer/outcome IDs, source/region, side and depth. More than one native offer may exist on the same canonical line. Reviewed grouping/orientation is explicit; source-local identity is not a reviewed match. Market family, period, quarter line and settlement terms must be compatible before comparison.
+| Read together | Why |
+| --- | --- |
+| `bookmaker_id`, `sport`, `fixture_id`, `fixture_ref` | Keep the original identity scoped to the bookmaker and sport. Use the opaque reference for source-fixture requests. |
+| `market_id`, `selection_id`, `period`, `line` and `line_unit` | Identify the source’s original offer. Similar labels or lines can have different settlement terms. |
+| `value`, `unit` and `side` | Interpret the value as published. Keep decimal odds, probability, size and contract prices in their original form. |
+| `shared_fixture` and `settlement_compatibility_verified` | Review the grouping and settlement evidence before comparing across sources. |
 
-`decimal_odds`, native probabilities and sizes are decimal **strings**. A probability is not decimal odds. A team's NO contract is not the opposing 1X2 outcome. Fees, commissions, liquidity and settlement metadata remain source-specific. Unknown/nonzero exchange fees and push/split payouts are unsupported in the fair service.
+Keep decimal values as strings. A sportsbook decimal price, a probability and a currency-per-contract price represent different quantities. A team’s NO contract retains its own payout and settlement rules. Preserve native `quote_key` where provided, along with source IDs, fee information and any available depth.
 
 ## Freshness and missing coverage
 
-`source_ts` is nullable. `seen_ts` is observation time. `confirmed_ts` records the last successful confirmation; unchanged successful observations refresh it without another price tick. `sent_ts` only records delivery and cannot refresh source freshness.
+Read `state`, `fresh_until`, and the original `evidence` timestamps on current odds. Use `evidence.confirmed_at` when present and the original receive time otherwise. An HTTP delivery timestamp cannot replace source evidence. [Read the three clocks](/odds-freshness)
 
-Read quote eligibility/state and age against `freshness_limit_seconds`; distinguish active, suspended, unavailable and stale states. Read **all** `missing[]` entries, including when `data` is nonempty. They identify uncollected, denied, stale, blocked, incompatible or insufficient coverage. A response is never proof that every planned bookmaker or market is covered.
-
-The read-only API does not collect new prices. Free account coverage describes available scope and source freshness; it is not an uptime guarantee. Fixture discovery may return no data. Production coverage guarantees remain unverified.
+Inspect every `missing[]` entry, including alongside nonempty `data`. Use missing reasons to explain absent books, markets or outcomes. Withhold calculations that need a complete market or a compatible settlement rule. [Handle incomplete data](/missing-odds-data)
 
 ## Fair price
 
-`GET /v1/fair` requires fixture and settlement rule as well as namespace. Use discovered market metadata. The service checks the current eligible inputs, independent pricing groups and configured weights for each request. It exposes sources/method/filters and explicit insufficiency rather than serving an expired calculation.
+[Get fair-value reference](/reference/getFair) takes `namespace`, `fixture` and `settlement_rule`. Use the discovered market metadata. Read the reported method, eligible groups, exclusions and input confirmation times. Available methods include `multiplicative`, `power` and `shin`.
 
-The book-consensus policy requires **at least two eligible independent pricing groups**; a sharp book such as Pinnacle is not required. Correlated brands count once. Availability is evaluated for each request: a selected market can be insufficient even when another market has enough references. Methods are `multiplicative`, `power` and `shin`, and the result identifies the method and original input clocks. An insufficient result has no usable fair price. A 200 insufficient result still costs one credit. Technical source access does not confer customer display, derived-use or redistribution rights.
+Correlated brands count as one pricing group. The reference must satisfy the independent-group requirements for the request. An insufficient result has no usable fair price and still costs one credit when delivered as a successful data page. Use the [Web Terminal guide](/terminal#fair-values) to see how the workspace presents that state.
 
 ## In-play availability
 
-Current customer coverage is pre-match. A plan selection does not activate a live feed. Check [in-play availability](/inplay) and your account coverage before requesting live markets.
+Current customer coverage is pregame. Consult [In-play availability](/inplay) and workspace coverage before depending on a live-market filter.

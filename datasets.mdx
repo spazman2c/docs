@@ -5,6 +5,14 @@ description: "Read current fixtures and odds across the bookmakers your account 
 
 ## Choose the request scope
 
+```mermaid
+flowchart TD
+    Task{"Which read do you need?"}
+    Task -->|"Current fixture or odds page"| Current["Account scope · sport and optional bookmakers"]
+    Task -->|"One dataset fixture detail"| Detail["namespace + original fixture ID"]
+    Current -->|"Source fixture odds lookup"| Ref["Copy fixture_ref into fixture"]
+```
+
 | Request | Scope to use |
 | --- | --- |
 | [Find fixtures](/reference/listFixtures) or [Get odds](/reference/listOdds) | These lists select your current account scope. Use `sport` and optional `bookmakers` to narrow it. Use the returned `fixture_ref` to select a single source fixture. |
@@ -27,7 +35,7 @@ Current requests and plan choices use only the following sport IDs:
 | Cricket | `cricket` |
 | Tennis | `tennis` |
 
-A sport being selectable does not establish current data for every bookmaker. UFC requires UFC-specific evidence; generic MMA is not equivalent. F1 requires Formula 1 evidence. American football/NFL and other archived categories are outside current delivery scope, including older source19 selections. Original source IDs, historical evidence and stored account records remain unchanged; they do not override the current scope.
+These seven IDs define the current delivery scope. Availability depends on your bookmaker, source and workspace. UFC requires UFC-specific evidence. F1 requires Formula 1 evidence.
 
 ## Try current fixtures and odds
 
@@ -37,9 +45,9 @@ Enter your own API key in [Find fixtures](/reference/listFixtures) and press **S
 
 ## Coverage and pagination
 
-`meta.bookmakers` lists every bookmaker checked, its current status and record counts across the whole request. A page contains up to 25 records by default; it is not the complete bookmaker list. Use `meta.next_cursor` for the next page with the same filters. If the feed changes and the cursor returns 409, start a fresh request without the cursor.
+`meta.bookmakers` lists every bookmaker checked, its current status and record counts across the whole request. A page normally contains up to 25 records, subject to the workspace page limit. Use `meta.bookmakers` to inspect scope across the entire request. Use `meta.next_cursor` for the next page with the same filters. If the feed changes and the cursor returns 409, start a fresh request without the cursor.
 
-Read `missing[]` for unavailable sources, timeouts or missing coverage. One unavailable bookmaker does not suppress other bookmakers. Access to a bookmaker does not guarantee that current prices are available. Some source readers require a specific `fixture_ref` for odds; the response says so explicitly.
+Read `missing[]` for unavailable sources, timeouts or missing coverage. One unavailable bookmaker does not suppress other bookmakers. Access to a bookmaker does not guarantee that current prices are available. For `fixture_selection_required`, discover a fixture at the affected bookmaker, then use that exact `fixture_ref` in `fixture`. [Recover missing odds](/missing-odds-data)
 
 ## Price freshness
 
@@ -48,6 +56,15 @@ Only eligible active prices are returned. Check `state`, `value`, `fresh_until` 
 Stale, suspended, stopped and unavailable prices remain withheld. An empty result can be valid when no current records are available in the requested scope.
 
 ## Fields and identity
+
+Use the three parts of a response together.
+
+| Field | Use it to |
+| --- | --- |
+| `data` | Read the rows delivered for this page. |
+| `meta.bookmakers` | See each bookmaker checked, its coverage status and counts for the request. |
+| `meta.next_cursor` | Continue with the same scope and filters when another page exists. |
+| `missing[]` | Explain why requested coverage is absent or incomplete. |
 
 - `bookmaker_id` is the immutable catalogue ID. Keep it with the sport and original fixture `id`.
 - `fixture_ref` is an opaque request reference carrying that source and sport scope. Copy it unchanged when filtering odds.

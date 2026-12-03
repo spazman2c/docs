@@ -1,45 +1,52 @@
 ---
 title: "cURL quick start"
-description: "Read current account fixtures and odds over HTTPS."
+description: "Make a free access check, then read fixture-scoped odds over HTTPS."
 ---
 
-Load your own API key into `ODDSWIRE_API_KEY` through your secret manager or a private environment file. Keep it out of shared shell history and source code.
+Use cURL 7.76 or later. Load your workspace API key privately into `ODDSWIRE_API_KEY` through your secret manager or a private environment file.
 
 ## Check access
 
-**Free.** Verify that the key can read your workspace access. Check the returned features and scope before you run a data request.
+**Free.** Run the entitlement request first. It returns the key’s current scope.
 
 ```sh
-: "${ODDSWIRE_API_KEY:?Load your API key privately}"
-printf 'header = "X-API-Key: %s"\n' "$ODDSWIRE_API_KEY" |
-  curl --config - --silent --show-error --fail-with-body --max-time 25 \
-    'https://api.oddswire.io/v1/account/entitlements'
+oddswire_get() (
+  case "${ODDSWIRE_API_KEY:-}" in
+    ''|*[!A-Za-z0-9_-]*) printf '%s\n' 'Load a valid Oddswire API key privately' >&2; exit 1 ;;
+  esac
+  endpoint="$1"
+  shift
+  printf 'header = "X-API-Key: %s"\n' "$ODDSWIRE_API_KEY" |
+    curl --disable --config - --proto '=https' --silent --show-error \
+      --fail-with-body --max-time 25 --get \
+      "https://api.oddswire.io/v1/${endpoint}" "$@"
+)
+oddswire_get account/entitlements
 ```
+
+Keep the next commands in this shell so they can use the helper. The key travels in the request header. A 200 response confirms authentication. Check the returned features before selecting a data endpoint.
 
 ## Find current fixtures
 
-**One credit per completed page.** Find a match and copy its full `fixture_ref` from the response.
+**One credit per completed page.** Run this when your workspace has fixture access. Change the sport to one covered by your account.
 
 ```sh
-printf 'header = "X-API-Key: %s"\n' "$ODDSWIRE_API_KEY" |
-  curl --config - --silent --show-error --fail-with-body --max-time 25 \
-    'https://api.oddswire.io/v1/fixtures'
+oddswire_get fixtures --data-urlencode 'sport=football'
 ```
 
-The default checks every bookmaker your account can access for football. Set `sport` to another sport in your plan. `bookmakers` is optional; omit it for the full account scope. Read `meta.bookmakers`, `missing[]` and `meta.next_cursor`.
+Copy one entire `data[].fixture_ref`. If there are no fixtures, inspect `missing[]` and `meta.bookmakers` before making another data request.
 
 ## Read current odds
 
-**One credit per completed page.** Set `FIXTURE_REF` to the full reference you copied. Inspect `data` for market, selection and price fields, and `missing[]` for coverage gaps.
+**One credit per completed page.** Set `FIXTURE_REF` to the exact returned reference and run the lookup.
 
 ```sh
 : "${FIXTURE_REF:?Set FIXTURE_REF to the exact reference from Find fixtures}"
-printf 'header = "X-API-Key: %s"\n' "$ODDSWIRE_API_KEY" |
-  curl --config - --silent --show-error --fail-with-body --max-time 25 \
-    --get --data-urlencode "fixture=$FIXTURE_REF" \
-    'https://api.oddswire.io/v1/odds'
+oddswire_get odds --data-urlencode "fixture=$FIXTURE_REF"
 ```
 
-To browse current odds across your account scope, omit `--data-urlencode "fixture=$FIXTURE_REF"` and the reference check.
+Inspect the returned `data` and `missing[]` together. This lookup uses the source and sport in the reference. A stale, suspended or unavailable price can leave the result empty.
 
-API errors and 304 responses are free of data credits. These commands do not retry or follow redirects. A network timeout can leave delivery uncertain; inspect usage before retrying. See [current data](/datasets) and [errors and credits](/errors).
+## Continue or recover
+
+The commands send one request at a time and do not follow redirects. Follow `meta.next_cursor` explicitly with the same filters. If a request times out, check [Usage](/usage) before sending it again. [Pagination and errors](/errors) · [Read current data](/datasets)

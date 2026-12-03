@@ -3,38 +3,61 @@ title: "WebSocket protocol"
 description: "Connect an authorized stream, apply snapshots and deltas, and recover safely."
 ---
 
-Streaming requires an active WebSockets add-on, `odds` and `websocket` permissions, and access to the selected sources. New accounts do not receive stream access automatically. Check [Coverage](https://oddswire.io/app/coverage) and [availability](/availability).
-
-Check your workspace access before building a stream. A saved plan or an ordinary REST key does not activate WebSockets.
-
-Use `wss://api.oddswire.io/v1/ws` for a header-authenticated server connection. For browser clients, use the short-lived ticket flow below. Stream messages do not consume REST data credits.
+Choose a connection path for your runtime, then subscribe to an authorized fixture or competition. You’ll need the WebSockets add-on, `odds` and `websocket` permissions, and the selected source access. Stream messages do not consume REST data credits. [Check your workspace coverage](https://oddswire.io/app/coverage)
 
 ## Try the workspace WebSocket lab
 
 Open [WebSocket lab](https://oddswire.io/app/websocket) when your account has access. Select the active key, available dataset/source, mode and fixture. Use only selections returned for your permitted scope.
 
-Press **Connect** to start a fresh subscription. **Resume** uses the last fully accepted cursor where that delivery mode supports it. The connection status and confirmation ages tell you whether the displayed data is current. Use the table search to narrow visible rows; hiding a row does not change the underlying subscription.
+Press **Connect** to start a fresh subscription. **Resume** uses the last fully accepted cursor where that delivery mode supports it. The connection status and confirmation ages tell you whether the displayed data is current. Use the table search to narrow visible rows within the current subscription.
 
 The keep-connected option reconnects eligible sessions and requests a fresh snapshot when required. Access failures stop the connection. Disconnect when you finish. Do not put an API key in a browser WebSocket URL.
 
 ## Authentication and subscription
 
-The protocol requires one `X-API-Key` header and the `oddswire.v1` subprotocol. Use a server-side WebSocket library that can set headers, and WSS for a remotely supplied endpoint. Native browser WebSocket constructors cannot provide the required header, and `/v1/ws` rejects origin-bearing upgrades. The separate `/v1/ws/browser` endpoint uses verified-login, single-use first-frame tickets as described below. Never put a key or ticket in a URL or subprotocol.
+| Where the client runs | Endpoint | Credential |
+| --- | --- | --- |
+| Your server | `wss://api.oddswire.io/v1/ws` | Send the `X-API-Key` header during the upgrade. |
+| The verified browser workspace | `wss://api.oddswire.io/v1/ws/browser` | Request a one-use ticket and send it in the first `authenticate` frame. |
 
-After the server's `hello`, send a `subscribe` command with an `id` and string-valued `params`. Choose `namespace`, fixture/competition and source IDs from your actual approved discovery scope. Do not copy illustrative IDs as a working subscription. Namespace plus fixture(s) or competition(s) is required. There is one active subscription per connection, with no REST `limit` or `cursor` inside `params`. Resume uses the last fully applied opaque cursor at the command's top level.
+The server endpoint requires one `X-API-Key` header. Both endpoints use the `oddswire.v1` subprotocol. Use a server-side WebSocket library that can set headers and connect over WSS. Native browser WebSocket constructors cannot provide the required header, and `/v1/ws` rejects origin-bearing upgrades. The separate `/v1/ws/browser` endpoint uses verified-login, single-use first-frame tickets as described below. Never put a key or ticket in a URL or subprotocol.
+
+After the server's `hello`, send a `subscribe` command with an `id` and string-valued `params`. Choose `namespace`, fixture/competition and source IDs from your actual approved discovery scope. Namespace plus fixture(s) or competition(s) is required. There is one active subscription per connection, with no REST `limit` or `cursor` inside `params`. Resume uses the last fully applied opaque cursor at the command's top level.
 
 ## Apply state safely
 
+```mermaid
+flowchart TD
+    Auth["Authenticate and receive hello"]
+    Subscribe["Subscribe to the selected scope"]
+    Replace["Replace view from a complete snapshot"]
+    Changes["Apply ordered eligible updates"]
+    Committed["Store cursor after applying the whole frame"]
+    Recover["Clear view and cursor"]
+    Auth --> Subscribe --> Replace
+    Replace -->|"Transactional stream"| Changes
+    Changes --> Committed
+    Committed -->|"Next delta"| Changes
+    Changes -->|"Resnapshot required"| Recover
+    Recover -->|"Resubscribe without a cursor"| Subscribe
+    Replace -->|"Snapshot-only feed · next snapshot replaces state"| Replace
+```
+
+| Delivery mode | Client behavior |
+| --- | --- |
+| Transactional | Apply the full snapshot or replacement state, then apply ordered deltas. Save a cursor after each committed frame. |
+| Snapshot-only | Replace the view with each full snapshot. A reconnect starts with a fresh subscription and no resume cursor. |
+
 1. Treat `delivery_seq` and namespace positions as exact decimal strings. Delivery sequence resets per connection.
 2. A `snapshot`, `resumed` or `state` frame with `replace: true` replaces the entire view, including empty data. Retain `missing[]`.
-3. Apply each delta's ordered changes atomically, keyed by native `quote_key`. Preserve event IDs and A → B → A changes; filtered positions may jump.
+3. Apply each delta's ordered changes atomically, keyed by native `quote_key`. Preserve event IDs and A → B → A changes. Filtered positions may jump.
 4. Save a cursor only after the full frame is applied. Resume is bounded to five minutes and retained journal capacity.
 5. On `resnapshot_required`, clear the view and cursor and resubscribe without a cursor. A disconnect makes retained quotes unconfirmed. A heartbeat or `sent_ts` cannot refresh a source confirmation.
-6. Keep a reader active for protocol ping/pong, including between price changes. Slow or stalled clients can be disconnected. Reconnect deliberately with a fully applied cursor or request a fresh snapshot.
+6. Keep a reader active for protocol ping/pong, including between price changes. Slow or stalled clients can be disconnected. Reconnect deliberately with a fully applied cursor where supported, or request a fresh snapshot.
 
-Current grants, source-purpose rules, expiry and freshness remain enforced. Metadata, mapping, lineage, journal or access changes can require a new snapshot. Messages do not consume REST credits, but that does not grant stream access.
+Current grants, source-purpose rules, expiry and freshness remain enforced. Metadata, mapping, lineage, journal or access changes can require a new snapshot.
 
-The implemented limits are 16 connections per service instance, two per account and one subscription per connection. Narrow subscriptions to your permitted scope. These limits do not constitute a capacity or latency commitment.
+The implemented limits are 16 connections per service instance, two per account and one subscription per connection.
 
 Download the [AsyncAPI contract](/asyncapi.json) and [wire schema](/websocket.schema.json). [Data and coverage](/data) explains source freshness and explicit missing data.
 
@@ -59,5 +82,12 @@ Use the workspace [WebSocket lab](https://oddswire.io/app/websocket) where enabl
 The workspace checks your streaming capabilities before connecting. New accounts remain without stream access until it is enabled for the account.
 
 ## Response limits
+
+| If you see | Take this action |
+| --- | --- |
+| Access failure or expired browser authorization | Recheck workspace access. For the browser, request a fresh ticket through the authorized session. |
+| `resnapshot_required` | Clear quotes and cursor, resubscribe to the same permitted scope and wait for a fresh snapshot. |
+| Frame too large | Narrow the bookmaker, fixture or competition scope before reconnecting. |
+| A heartbeat with no new confirmation | Keep aging the existing quotes according to their original source evidence. |
 
 The complete-frame bound is 2,000 quote/coverage entries and 2 MiB. Narrow rejected subscriptions before connecting again. Oversized scopes or single transactions can require a narrower subscription or an explicit resnapshot.

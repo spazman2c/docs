@@ -108,3 +108,35 @@ html:not(.dark) #content .oddswire-start-card [data-component-part="card-icon"] 
   left: 17%;
   top: 64%;
 }
+
+#content .workspace-guide-image {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+#content .workspace-guide-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+#content .workspace-guide-pin {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(1.15rem, 3.5vw, 1.5rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #def135;
+  box-shadow: 0 0 0 2px #151923;
+  color: #151923;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}

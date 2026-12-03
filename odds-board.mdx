@@ -1,26 +1,37 @@
 ---
 title: "Odds board"
-description: "Choose bookmaker panels, find a match and read current prices."
+description: "Open the Terminal Market scanner, select bookmakers and read current source prices."
 ---
 
-Open [Odds board](https://oddswire.io/app/odds) when the add-on is available to your account. Choose the bookmakers and sports you want to view, then find a fixture in each panel.
+Open [Terminal](https://oddswire.io/terminal) and choose **Market scanner** to browse the Odds board feeds. You’ll need an active Odds board add-on and access to the bookmaker and sport you select. Use [Saved fixtures](/fixtures#save-a-fixture-for-later) to keep a reference for a later on-demand lookup.
 
 ## Arrange your board
 
-Use the toolbar to choose bookmakers, sports, layout and card size. Only one toolbar menu opens at a time. Online bookmakers appear first; offline options are greyed out and cannot be selected. A selected bookmaker can also become unavailable while you are viewing it.
+<Frame caption="The Market scanner before current source data is loaded.">
+  <div className="workspace-guide-image">
+    <img src="/images/workspace/market-scanner.jpg" alt="Terminal Market scanner with its view selector, My books, fixture search, and Pause button." />
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "67%", top: "8%" }}>1</span>
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "24.2%", top: "52%" }}>2</span>
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "51.7%", top: "52%" }}>3</span>
+  </div>
+</Frame>
 
-Use **Saved fixtures** to return to matches you saved earlier. Saving a fixture stores its reference, not a guaranteed current price. See [Fixtures and saved matches](/fixtures).
+- **1. Market scanner.** Select this view to open the Odds board feeds.
+- **2. My books.** Choose the available bookmakers and adjust the scanner scope.
+- **3. Search this fixture page.** Filter the current page of fixtures. Use the page controls to see more.
+
+1. Choose a sport and market. Open **My books** to choose bookmaker coverage or follow **All active bookmakers** where available.
+2. Use **Leagues & watchlist** or the page search to narrow the current list. Use **Previous** or **Next fixtures** to move between pages.
+3. Select a fixture to inspect its source and market details. Use the layout selector to switch between the available layouts, and **Pause** to stop automatic updates while you inspect the screen.
 
 ## Read a price
 
-Each panel keeps the bookmaker, fixture, market and selection together. Check the market period, line and price unit before comparing values. A probability from a prediction market is not decimal odds.
+A quote belongs to its bookmaker, fixture, market, period and selection. Read the price unit and line with the quote. A prediction-market probability and a sportsbook’s decimal price use different units.
 
-Prices update while the board is active, subject to source availability. Pausing updates does not stop prices ageing. Stale, suspended or unavailable prices are withheld; a page refresh does not make an old source price current. **Status unavailable** means the latest monitoring check could not confirm collection, rather than proving the bookmaker is offline.
+Use the confirmation age to see how recently the source verified the quote. Prices continue to age while updates are paused. Stale and suspended values are withheld. **Status unavailable** means the latest source check was inconclusive.
 
 ## Compare compatible markets
 
-Compare the same outcome, period, line and settlement terms. Similar names do not guarantee that two books handle postponements, restarts or payouts the same way. Read the displayed comparison warnings.
+Use [Reviewed comparison](/terminal) when you need reviewed fixture links, aligned outcomes and market context. Check the outcome, period, line, price units and settlement terms before comparing any prices. A similar fixture or market name can have different payout rules.
 
-A higher price alone does not establish positive expected value or arbitrage. Fair-value displays require eligible references and may show an unavailable reason. See [fair values](/data#fair-price) and [+EV finder](/ev-finder).
-
-If you cannot select a bookmaker, check [Coverage](https://oddswire.io/app/coverage) and [service status](https://oddswire.io/status). An active plan does not keep an offline feed running.
+If a bookmaker is unavailable, check your [Coverage](https://oddswire.io/app/coverage) and [service status](https://oddswire.io/status). An empty list can also reflect the selected filters or an empty current schedule. The scanner display uses its own product access. An explicit **Pull odds** request from Saved fixtures follows the [data credit rules](/usage).

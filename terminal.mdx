@@ -1,27 +1,54 @@
 ---
 title: "Web Terminal"
-description: "Use the dedicated odds research interface with your permitted bookmaker coverage."
+description: "Switch between source feeds and reviewed prices, inspect fixtures and check freshness in Web Terminal."
 ---
 
-Open [Terminal](https://oddswire.io/terminal) when it is available to your account. Terminal requires its own active add-on and Terminal data permissions; an API key or API allocation does not unlock it.
+Open [Reviewed comparison](https://oddswire.io/terminal?view=scanner) in the Web Terminal. This view requires an active Terminal add-on and the corresponding display permissions. The **Market scanner** uses [Odds board access](/odds-board). Check your workspace’s approved coverage if a view is disabled.
 
 For the standalone `oddswire` command, see the [CLI guide](/cli).
 
 ## Set your scope
 
-Choose your country/state preferences, available books, sport, competition and market. Preferences help filter your view; they do not change your location eligibility or data permissions. Settings are saved per member. If another session changes them, reload before saving again.
+<Frame caption="Reviewed comparison while Terminal access is pending.">
+  <div className="workspace-guide-image">
+    <img src="/images/workspace/reviewed-comparison.jpg" alt="Web Terminal with the Market scanner and Reviewed comparison view selector." />
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "67%", top: "8%" }}>1</span>
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "81%", top: "8%" }}>2</span>
+  </div>
+</Frame>
+
+- **1. Market scanner.** Open the source-by-source Odds board view where your workspace has that add-on.
+- **2. Reviewed comparison.** Open the separately entitled view for reviewed match and outcome identities.
+
+1. Open the bookmaker and preferences controls to choose your region and books.
+2. Set the sport, competition and market.
+3. Select a fixture to inspect the outcome, source identity and quote details.
+
+Preferences help filter your view; they do not change your location eligibility or data permissions. Settings are saved per member. If another session changes them, reload before saving again.
 
 The board shows source-labelled prices, market terms, confirmation ages and missing coverage. Decimal odds and prediction-market probabilities use different units. Keep each quote's source and settlement context when comparing them.
 
 Offline bookmaker choices are greyed out, and online choices appear first. **Status unavailable** means collection could not be confirmed by the latest check.
 
+### All bookmakers
+
+The [Market scanner](/odds-board) shows the active, authorized bookmaker feeds for your selected sport. **All active bookmakers** follows collection status where available. The list is paginated. Search filters the current fixture page, and the session watchlist stays in the current tab. Appearance preferences stay on this device.
+
 ## Comparisons and freshness
+
+### Reviewed scanner
+
+Reviewed comparison uses its own display, region and source permissions. Similar fixture names in different books can refer to different events. A reviewed fixture link helps group the match. Verify the period, line, payout terms and quote units when comparing outcomes.
 
 Prices can be visible while a comparison or fair-value calculation is unavailable. Read the state and warning attached to each result. A stale, suspended or missing outcome can remove a comparison even while another book continues updating. Ordinary 1X2 comparison does not by itself establish identical postponement/restart terms. Read the displayed warning before drawing conclusions.
 
 Prices expire according to the source's freshness policy. Pausing or returning to a tab does not freeze quote ages. An unavailable request cannot refresh the last price.
 
 ## Fair values
+
+### Freshness and analysis
+
+Line movement needs retained history and chart access for the selected source. The detail pane shows when history is unavailable.
 
 Fair values and [+EV](/ev-finder) require eligible, independent and settlement-compatible references. **Insufficient eligible reference** means no supported calculation is available for that selection. It is not a zero edge or a recommendation.
 

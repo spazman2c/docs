@@ -3,25 +3,38 @@ title: "+EV finder"
 description: "Understand expected value, eligible references and opportunity rechecks."
 ---
 
-Open [+EV finder](https://oddswire.io/app/ev) when it is included in your active add-ons. It compares an offered price with an eligible fair-probability reference for the same outcome and settlement terms.
+Open [+EV finder](https://oddswire.io/app/ev) with the add-on, eligible source coverage and fair-value access. Start from your Terminal bookmaker preferences. The finder compares an offered price with an eligible fair-probability reference for the same outcome and settlement terms.
 
 ## Read expected value
 
-For decimal odds `d` and fair probability `p`, expected return per unit staked is `p × d − 1`. A displayed 2% edge represents an estimated return of 0.02 per unit under that probability estimate; it does not predict the result of one bet.
+For decimal odds `d` and fair probability `p`, expected return per unit staked is `p × d − 1`. A displayed positive edge is an estimate under the selected probability model, with returns expressed per unit staked.
 
 A reference must be current, independent and suitable for the market. Several brands sharing a pricing feed do not count as independent evidence. Different settlement terms, suspended prices and stale observations can exclude a quote.
 
 ## Use the finder
 
+<Frame caption="The +EV finder with no eligible fair-value reference.">
+  <div className="workspace-guide-image">
+    <img src="/images/workspace/ev-finder.jpg" alt="+EV finder with Refresh prices, the insufficient-reference notice, and Filters and fair value." />
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "16%", top: "34%" }}>1</span>
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "5.8%", top: "57%" }}>2</span>
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "8%", top: "88%" }}>3</span>
+  </div>
+</Frame>
+
+- **1. Refresh prices.** Check the latest eligible prices and references when access is available.
+- **2. Insufficient eligible reference.** The current scope cannot support an edge estimate.
+- **3. Filters & fair value.** Review the method, minimum EV, and supported reference settings.
+
 1. Choose an available market and bookmaker scope.
-2. Set the offered filters and minimum edge.
+2. Open **Filters & fair value**, choose the reference method, and set the offered filters and minimum edge.
 3. Read the reference method, contributing groups, price age and exclusion reasons with each result.
-4. Recheck a candidate before acting. If the source price, reference, access or market terms changed, the earlier result is no longer actionable.
+4. Use **Recheck price** to check a specific result immediately. If the source price, reference, access or market terms changed, the earlier result is no longer actionable.
 
 Optional Kelly stake estimates depend on the supplied bankroll, fraction and cap. They are sensitive to probability errors and do not guarantee a profit or place a bet.
 
 ## Insufficient eligible reference
 
-Opportunity availability depends on your permissions and the references available for the selected market. Book consensus requires at least two eligible independent pricing groups; a particular sharp bookmaker is not required. When the page reports **Insufficient eligible reference**, no supported edge can be calculated. Automatic opportunity reads pause for that blocked scope; changing filters or repeatedly refreshing does not create a reference.
+Opportunity availability depends on your permissions and the references available for the selected market. Book consensus requires the independent pricing groups shown under the current reference settings. The result explains which groups qualified and which were excluded. When the page reports **Insufficient eligible reference**, no supported edge can be calculated. Automatic opportunity reads pause for that blocked scope; changing filters or repeatedly refreshing does not create a reference.
 
 No result should be interpreted as a zero-risk trade or guaranteed return. See [fair-value conventions](/data#fair-price) and [current availability](/availability).

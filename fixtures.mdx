@@ -3,12 +3,25 @@ title: "Fixtures and saved matches"
 description: "Find matches, save references and request their odds when you need them."
 ---
 
-Open [Fixtures](https://oddswire.io/app/fixtures) to browse matches from the bookmakers and sports available to your account.
+Use [Fixtures](https://oddswire.io/app/fixtures) to find a match, save its exact reference and request odds later. Before fetching, check that your workspace has an active API key, fixture access for the selected bookmaker and sport, and available credits.
 
 ## Find a match
 
+<Frame caption="Fixtures before the first request. An active workspace key and source access enable the filters and fetch action.">
+  <div className="workspace-guide-image">
+    <img src="/images/workspace/fixtures.jpg" alt="Browse fixtures with the Saved fixtures tab, bookmaker and sport filters, and Fetch fixtures button." />
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "11.8%", top: "24%" }}>1</span>
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "41.6%", top: "53%" }}>2</span>
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "81%", top: "62%" }}>3</span>
+  </div>
+</Frame>
+
+- **1. Saved fixtures.** Switch to the matches you bookmarked.
+- **2. Bookmaker and sport.** Choose from your workspace’s available coverage.
+- **3. Fetch fixtures.** Request the first page. The button shows the credit cost before you fetch.
+
 1. Choose a bookmaker and sport, and any available phase or market options.
-2. Load a page of fixtures. Each successful fixture page uses one data credit, including an eligible empty page.
+2. Select **Fetch fixtures**. Each successful fixture page uses one data credit, including an eligible empty page.
 3. Search the results already loaded. Open a fixture's details to see its competition, kickoff, source identity and available metadata.
 4. Request the next page explicitly if more results are available.
 
@@ -16,7 +29,18 @@ Opening the page, searching loaded results and copying or exporting those result
 
 ## Save a fixture for later
 
-Save the exact fixture reference, then open [Saved fixtures](https://oddswire.io/app/fixtures/saved) when you want to return to it. Saved references belong to you within the workspace. Saving or removing a reference is free and does not store a price or preserve access to the bookmaker.
+<Frame caption="Saved fixtures before any references have been added.">
+  <div className="workspace-guide-image">
+    <img src="/images/workspace/saved-fixtures.jpg" alt="Saved fixtures with the search field and Refresh saved list button." />
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "42%", top: "72%" }}>1</span>
+    <span className="workspace-guide-pin" aria-hidden="true" style={{ left: "85%", top: "72%" }}>2</span>
+  </div>
+</Frame>
+
+- **1. Search saved fixtures.** Filter the references in your saved list.
+- **2. Refresh saved list.** Reload saved references. To request odds, use Pull odds on a match.
+
+On a result card, select **Save fixture**. Use **Copy fixture** when you need the source reference for a lookup. Then open [Saved fixtures](https://oddswire.io/app/fixtures/saved) when you want to return to it. Saved references belong to you within the workspace. Saving or removing a reference is free and does not store a price or preserve access to the bookmaker.
 
 From Saved fixtures, choose **Pull odds** to request prices for that match. Each successful odds page follows the normal data-credit rules. More pages require another explicit request. Check [Usage](/usage) if a request times out before trying again.
 
@@ -26,4 +50,4 @@ Kickoffs are shown in UTC. Missing scores, venue details, player IDs or badges a
 
 A saved match can become unavailable if it ends, the source stops updating or your permissions expire. You can still remove its saved reference. Exports describe the delivered results and whether further pages remain; they do not automatically fetch the remaining pages.
 
-For an automatically refreshing view, use the [Odds board](/odds-board).
+If the controls are disabled, check [API keys](https://oddswire.io/app/keys), [Coverage](https://oddswire.io/app/coverage), and [Usage](/usage). For an automatically refreshing view, open the [Market scanner](/odds-board).

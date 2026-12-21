@@ -4,7 +4,7 @@ description: "Connect ChatGPT, Claude or another MCP host using your existing Od
 ---
 
 The hosted read-only MCP endpoint is **https://api.oddswire.io/mcp**. It exposes
-21 bounded tools through the existing API, with the same account permissions,
+five bounded tools through the existing API, with the same account permissions,
 source permissions, freshness rules and credits. Signup grants no source access.
 
 The data endpoint above is separate from `https://docs.oddswire.io/mcp`,
@@ -43,7 +43,7 @@ You do not paste an API key into ChatGPT, Claude, or a conversation.
    tool scope is `profile`. ChatGPT may also request `openid` and `email` for
    identity verification; Clerk manages refresh access. Consent identifies you,
    while existing account/source permissions determine every tool result.
-5. Ask the connected app to run `get_usage` and list the tools. Usage is free.
+5. Ask the connected app to run `check_usage` and list the tools. Usage is free.
    Then explicitly request one approved data page to check data delivery and credits.
 
 <Accordion title="OAuth compatibility and revocation">
@@ -58,8 +58,8 @@ and [Claude connector authentication guide](https://claude.com/docs/connectors/b
 
 OAuth data tools accept an optional `namespace` selected from the configured
 allowlist: `oddswire_regional` (default), `oddswire_live`, `oddswire_bookmakers`, or
-`oddswire_access`. For generic native bookmaker tools, request
-`namespace: "oddswire_bookmakers"`. Changing it never grants source access.
+`oddswire_access`. For current fixture lookup, use `namespace: "current"` with the supported
+`bookmakers` filter. Changing a namespace never grants source access.
 Account usage/coverage tools need no namespace.
 
 OAuth tokens are checked for signature, issuer, access-token type, expiry,
@@ -112,29 +112,35 @@ Start with **“Check my Oddswire usage and coverage.”** These account reads a
 
 Then ask **“Find one football fixture in a dataset I can access, and show the missing-coverage reasons.”** A data request can use credits. Ask for its odds only after checking the fixture and source. Returned prices keep their original confirmation or capture time; an answer generated now is not proof of a fresh price.
 
-`get_coverage` defaults to the bounded reader-metadata view. Its response states
+`check_coverage` defaults to the bounded reader-metadata view. Its response states
 that quote coverage is not measured; it does not return a fixture-by-fixture
 coverage graph. Inspect the returned scope and missing reasons before drawing
 coverage conclusions.
 
-`get_sources` lists the supported bookmaker directory across the live catalogue,
+`list_bookmakers` lists the supported bookmaker directory across the live catalogue,
 including offline entries. Its directory scope is independent of the connection's
 default odds namespace; entitlement and collection status remain separate.
 
-## Common tools
+## Available hosted tools
 
-| Purpose | Tools |
+The authenticated tool list was refreshed on 21 December 2026. It contains exactly
+these five read-only tools. Refresh your host's tool catalogue after reconnecting;
+a cached older tool name can fail before any data request reaches the API.
+
+| Tool | Purpose |
 | --- | --- |
-| Free account observations | `get_coverage`, `get_usage` |
-| Discovery | `get_sports`, `get_sources`, `get_competitions`, `get_participants`, `get_markets`, `get_fixtures` |
-| Odds and fair state | `get_odds`, `get_fair_price` |
-| Generic native sources | `get_native_fixtures`, `get_native_odds` |
-| Source snapshots | `get_source_native_fixtures`, `get_source_native_odds` |
+| `find_football_matches` | Find upcoming football fixtures and copy their exact identifiers. Competition coverage depends on current reviewed data and your account. |
+| `get_match_odds` | Request one match's available odds with original price clocks and explicit missing coverage. |
+| `list_bookmakers` | Read the live bookmaker catalogue with collection status and separate account entitlement. |
+| `check_coverage` | Read account coverage and missing reasons; the default readers view is configuration metadata, not measured match counts. |
+| `check_usage` | Read credits used and remaining. Free. |
 
-Input schemas come from the REST contract. Use fixture discovery before odds;
-keep returned native fixture IDs, source IDs, capture IDs and cursors exactly.
-Source-native odds require the returned capture ID. Fair prices can be explicitly insufficient when an
-eligible reference is unavailable. Unavailable sources or expired permissions remain inaccessible.
+Every tool advertises `readOnlyHint: true`. Read-only does not mean a data page
+is free. Tool discovery and an OAuth connection do not grant source access.
+
+Input schemas come from the REST contract. Discover a fixture before requesting
+odds and preserve its exact source-local reference, native IDs and cursors.
+Unavailable sources or expired permissions remain inaccessible.
 
 ## Limits and credits
 
@@ -155,7 +161,7 @@ namespace does not reset the key's current minute window. Refreshed OAuth access
 tokens share the verified workspace/key guard window. The underlying API also
 enforces its own account/key limits. Protocol bodies are bounded to32KiB.
 
-Tool discovery, argument rejection, sports/bookmaker/competition discovery and account usage/coverage reads do not consume
+Tool discovery, argument rejection, bookmaker discovery and account usage/coverage reads do not consume
 REST data credits. Eligible successful data pages can cost one credit. Empty or
 ineligible native pages are free under the native API policy; canonical empty and
 insufficient successful pages can be charged. Read returned credit headers and
@@ -185,7 +191,7 @@ try {
     } } }
   ));
   console.log((await client.listTools()).tools.map(tool => tool.name));
-  console.log(await client.callTool({ name: "get_usage", arguments: {} }));
+  console.log(await client.callTool({ name: "check_usage", arguments: {} }));
 } finally {
   await client.close();
 }
@@ -201,21 +207,32 @@ An answer timestamp is not a new confirmation. If no price clock is supplied,
 the result explicitly says it must not be described as live.
 
 
-## Filter native data
+## Find one current football fixture
 
-The available tools include source-native sports/competition discovery, native
-`market_family`/`markets` filters and reviewed native `shared_fixture` lookup.
-These retain the same source grants and credit rules as REST; reference discovery
-is free. Read [the request-scope guide](/datasets#choose-the-request-scope) and [identity field descriptions](/datasets#fields-and-identity).
-If your client still removes a new parameter or shows an old namespace enum,
-refresh its connector/tool list or reconnect the existing Oddswire connection.
-An older cached tool schema can reject parameters before any API call; it does not
-mean your source permissions changed. Use the returned original native IDs when
-working with an older client, and never paste a key into a chat.
+Call `find_football_matches` with
+`{"namespace":"current","bookmakers":"1","sport":"football","limit":5}`.
+This requests one source only and can return missing coverage or no eligible
+fixtures. Copy an exact row's `fixture_ref` into `get_match_odds` as the `fixture`
+argument. Preserve the complete `c1_…` reference: it carries bookmaker, sport
+and source fixture identity. Use `bookmakers` for current reads. The `books`
+argument applies to an explicitly selected legacy dataset, whose fixture IDs
+belong to that dataset.
 
-## Comparison and settlement tools
+A source-local fixture is not automatically a reviewed cross-source match.
+Neither a tool name nor an available fixture establishes matching, settlement
+compatibility, a fair-price reference or redistribution rights. The fictional
+`example-01` belongs to the separate
+[public Claude demo](https://oddswire.io/guides/claude), not the protected API.
 
-- `pm_vs_books` compares an eligible Polymarket probability with a margin-free book consensus. It requires at least two independent bookmaker groups, excludes Polymarket from that book consensus, and reports a probability difference rather than an executable arbitrage.
-- `settlement_check` shows the reviewed market, settlement rule, selected offers and exclusion reasons. An insufficient or expired reference is not settlement clearance.
+## Tools not currently exposed
 
-Each tool makes one protected read, retains the API’s missing coverage, and uses the same account/source permissions and REST credit rules. Tools do not automatically retry or fetch another page. Every reply includes `price_age`; absent confirmation clocks are explicitly unavailable, never described as live.
+Best-price and prediction-market comparison tools are hidden until match linking
+passes validation. Fair-price, history, closing-line, settlement-analysis and
+native-named tools are also absent from the hosted tool list. The public demo
+uses made-up data and has a separate tool surface; its availability does not
+mean those features work on your key.
+
+Existing REST or private SDK capabilities have their own account/source reviews
+and availability. See [availability](/availability) and
+[identity and request scope](/datasets). This hosted discovery change grants no
+history access and does not alter collector controls or stored data.

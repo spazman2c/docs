@@ -4,8 +4,8 @@
     "url": "https://docs.oddswire.io/availability"
   },
   "info": {
-    "description": "Customer sports data API. Authenticate with the documented credential, use your permitted datasets and preserve decimal strings, source identities and missing coverage. Feature availability depends on your account. See https://docs.oddswire.io/availability.",
-    "title": "Oddswire API",
+    "description": "Football odds API: pre-match home, draw and away prices from bookmakers and a prediction market, with prediction-market prices after fees. Top European leagues and Champions League. Data tool, not betting advice. Feature availability depends on your account: https://docs.oddswire.io/availability",
+    "title": "Oddswire Football Odds API",
     "version": "1.0.0"
   },
   "openapi": "3.1.2",

@@ -16,13 +16,14 @@
         "operationId": "getAccountCoverage",
         "parameters": [
           {
-            "description": "Optional price-free reader metadata; omits fixtures and quote measurements.",
+            "description": "Optional view: readers omits fixtures and quote measurements; stream returns bounded online WebSocket feed and event discovery.",
             "in": "query",
             "name": "view",
             "required": false,
             "schema": {
               "enum": [
-                "readers"
+                "readers",
+                "stream"
               ],
               "type": "string",
               "x-default": "standard"
@@ -73,6 +74,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -107,6 +117,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -232,6 +251,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -266,6 +294,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -391,6 +428,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -425,6 +471,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -609,6 +664,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -643,6 +707,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -805,6 +878,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -839,6 +921,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -1041,6 +1132,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -1075,6 +1175,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -1183,7 +1292,7 @@
             }
           },
           {
-            "description": "Sport slug from your plan; football by default.",
+            "description": "Sport slug from your enabled scope; football by default.",
             "in": "query",
             "name": "sport",
             "required": false,
@@ -1191,6 +1300,19 @@
               "default": "football",
               "type": "string",
               "x-default": "football"
+            }
+          },
+          {
+            "description": "Prematch by default. Live requires an explicit supported bookmaker or exact fixture_ref and separately enabled live access.",
+            "in": "query",
+            "name": "phase",
+            "required": false,
+            "schema": {
+              "enum": [
+                "prematch",
+                "live"
+              ],
+              "type": "string"
             }
           },
           {
@@ -1247,6 +1369,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -1281,6 +1412,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -1437,6 +1577,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -1471,6 +1620,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -1703,6 +1861,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -1737,6 +1904,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -1921,6 +2097,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -1955,6 +2140,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -2063,7 +2257,7 @@
             }
           },
           {
-            "description": "Sport slug from your plan; football by default.",
+            "description": "Sport slug from your enabled scope; football by default.",
             "in": "query",
             "name": "sport",
             "required": false,
@@ -2071,6 +2265,19 @@
               "default": "football",
               "type": "string",
               "x-default": "football"
+            }
+          },
+          {
+            "description": "Prematch by default. Live requires an explicit supported bookmaker or exact fixture_ref and separately enabled live access.",
+            "in": "query",
+            "name": "phase",
+            "required": false,
+            "schema": {
+              "enum": [
+                "prematch",
+                "live"
+              ],
+              "type": "string"
             }
           },
           {
@@ -2127,6 +2334,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -2161,6 +2377,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -2378,6 +2603,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -2412,6 +2646,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -2480,6 +2723,189 @@
           {
             "lang": "TypeScript",
             "source": "const required = (name: string) => {\n  const value = process.env[name];\n  if (!value) throw new Error(`Set ${name}`);\n  return value;\n};\nconst url = new URL(\"https://api.oddswire.io/v1/participants\");\nurl.searchParams.set(\"namespace\", \"regional\");\nconst response = await fetch(url, {\n  headers: {\"X-API-Key\": required(\"ODDSWIRE_API_KEY\")},\n  redirect: \"error\", signal: AbortSignal.timeout(25_000),\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}`);\nconsole.log(await response.json());"
+          }
+        ]
+      }
+    },
+    "/v1/scores": {
+      "get": {
+        "description": "Read the latest verified score or clock for one exact authorized live fixture. [Match coverage](/availability) \u00b7 [Credits and response rules](/errors). A completed nonempty page costs one credit. Empty coverage pages, errors and 304 are free.",
+        "operationId": "getScores",
+        "parameters": [
+          {
+            "description": "Required exact fixture_ref returned by current fixture discovery for an entitled supported live match.",
+            "in": "query",
+            "name": "fixture",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Weak semantic ETag; freshness and access are revalidated before 304.",
+            "in": "header",
+            "name": "If-None-Match",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchStatePage"
+                }
+              }
+            },
+            "description": "Successful response.",
+            "headers": {
+              "X-Oddswire-Credit-Cost": {
+                "$ref": "#/components/headers/X-Oddswire-Credit-Cost"
+              },
+              "X-Oddswire-Credits-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Limit"
+              },
+              "X-Oddswire-Credits-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Remaining"
+              },
+              "X-Oddswire-Credits-Reserved": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Reserved"
+              },
+              "X-Oddswire-Credits-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Reset"
+              },
+              "X-Oddswire-Credits-Used": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Used"
+              },
+              "X-Oddswire-Metering": {
+                "$ref": "#/components/headers/X-Oddswire-Metering"
+              },
+              "X-Oddswire-Overage": {
+                "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
+              "X-Oddswire-Usage-State": {
+                "$ref": "#/components/headers/X-Oddswire-Usage-State"
+              },
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
+            }
+          },
+          "304": {
+            "description": "Semantically unchanged after authentication and eligibility validation; always zero credits, including at exhausted quota.",
+            "headers": {
+              "X-Oddswire-Credit-Cost": {
+                "$ref": "#/components/headers/X-Oddswire-Credit-Cost"
+              },
+              "X-Oddswire-Credits-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Limit"
+              },
+              "X-Oddswire-Credits-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Remaining"
+              },
+              "X-Oddswire-Credits-Reserved": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Reserved"
+              },
+              "X-Oddswire-Credits-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Reset"
+              },
+              "X-Oddswire-Credits-Used": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Used"
+              },
+              "X-Oddswire-Metering": {
+                "$ref": "#/components/headers/X-Oddswire-Metering"
+              },
+              "X-Oddswire-Overage": {
+                "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
+              "X-Oddswire-Usage-State": {
+                "$ref": "#/components/headers/X-Oddswire-Usage-State"
+              },
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "402": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "405": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "414": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "504": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "summary": "Get live scores",
+        "x-oddswire-availability": "Requires a supported exact live fixture, in-play source scope and separate match-state permissions. Detailed statistics additionally require the appropriate provider review. Empty coverage can be returned.",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "curl --get --max-time 25 \\\n  --url \"https://api.oddswire.io/v1/scores\" \\\n  --data-urlencode \"fixture=$FIXTURE_ID\" \\\n  --header \"X-API-Key: $ODDSWIRE_API_KEY\""
+          },
+          {
+            "lang": "Python",
+            "source": "import os\nfrom urllib.parse import urlencode\nfrom urllib.request import Request, build_opener, HTTPRedirectHandler\n\nclass NoRedirect(HTTPRedirectHandler):\n    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        return None\n\nquery = {\"fixture\": os.environ[\"FIXTURE_ID\"]}\nurl = \"https://api.oddswire.io/v1/scores\" + (\"?\" + urlencode(query) if query else \"\")\nrequest = Request(url, headers={\"X-API-Key\": os.environ[\"ODDSWIRE_API_KEY\"]})\nwith build_opener(NoRedirect).open(request, timeout=25) as response:\n    print(response.read().decode())"
+          },
+          {
+            "lang": "TypeScript",
+            "source": "const required = (name: string) => {\n  const value = process.env[name];\n  if (!value) throw new Error(`Set ${name}`);\n  return value;\n};\nconst url = new URL(\"https://api.oddswire.io/v1/scores\");\nurl.searchParams.set(\"fixture\", required(\"FIXTURE_ID\"));\nconst response = await fetch(url, {\n  headers: {\"X-API-Key\": required(\"ODDSWIRE_API_KEY\")},\n  redirect: \"error\", signal: AbortSignal.timeout(25_000),\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}`);\nconsole.log(await response.json());"
           }
         ]
       }
@@ -2565,6 +2991,15 @@
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
               },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
               },
@@ -2599,6 +3034,15 @@
               },
               "X-Oddswire-Overage": {
                 "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
               },
               "X-Oddswire-Usage-State": {
                 "$ref": "#/components/headers/X-Oddswire-Usage-State"
@@ -2667,6 +3111,189 @@
           {
             "lang": "TypeScript",
             "source": "const required = (name: string) => {\n  const value = process.env[name];\n  if (!value) throw new Error(`Set ${name}`);\n  return value;\n};\nconst url = new URL(\"https://api.oddswire.io/v1/sports\");\nurl.searchParams.set(\"namespace\", \"regional\");\nconst response = await fetch(url, {\n  headers: {\"X-API-Key\": required(\"ODDSWIRE_API_KEY\")},\n  redirect: \"error\", signal: AbortSignal.timeout(25_000),\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}`);\nconsole.log(await response.json());"
+          }
+        ]
+      }
+    },
+    "/v1/statistics": {
+      "get": {
+        "description": "Read the available verified match statistics for one exact authorized live fixture, including detailed player rows where separately enabled. [Match coverage](/availability) \u00b7 [Credits and response rules](/errors). A completed nonempty page costs one credit. Empty coverage pages, errors and 304 are free.",
+        "operationId": "getStatistics",
+        "parameters": [
+          {
+            "description": "Required exact fixture_ref returned by current fixture discovery for an entitled supported live match.",
+            "in": "query",
+            "name": "fixture",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Weak semantic ETag; freshness and access are revalidated before 304.",
+            "in": "header",
+            "name": "If-None-Match",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchStatePage"
+                }
+              }
+            },
+            "description": "Successful response.",
+            "headers": {
+              "X-Oddswire-Credit-Cost": {
+                "$ref": "#/components/headers/X-Oddswire-Credit-Cost"
+              },
+              "X-Oddswire-Credits-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Limit"
+              },
+              "X-Oddswire-Credits-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Remaining"
+              },
+              "X-Oddswire-Credits-Reserved": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Reserved"
+              },
+              "X-Oddswire-Credits-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Reset"
+              },
+              "X-Oddswire-Credits-Used": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Used"
+              },
+              "X-Oddswire-Metering": {
+                "$ref": "#/components/headers/X-Oddswire-Metering"
+              },
+              "X-Oddswire-Overage": {
+                "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
+              "X-Oddswire-Usage-State": {
+                "$ref": "#/components/headers/X-Oddswire-Usage-State"
+              },
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
+            }
+          },
+          "304": {
+            "description": "Semantically unchanged after authentication and eligibility validation; always zero credits, including at exhausted quota.",
+            "headers": {
+              "X-Oddswire-Credit-Cost": {
+                "$ref": "#/components/headers/X-Oddswire-Credit-Cost"
+              },
+              "X-Oddswire-Credits-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Limit"
+              },
+              "X-Oddswire-Credits-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Remaining"
+              },
+              "X-Oddswire-Credits-Reserved": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Reserved"
+              },
+              "X-Oddswire-Credits-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Reset"
+              },
+              "X-Oddswire-Credits-Used": {
+                "$ref": "#/components/headers/X-Oddswire-Credits-Used"
+              },
+              "X-Oddswire-Metering": {
+                "$ref": "#/components/headers/X-Oddswire-Metering"
+              },
+              "X-Oddswire-Overage": {
+                "$ref": "#/components/headers/X-Oddswire-Overage"
+              },
+              "X-Oddswire-Rate-Limit": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+              },
+              "X-Oddswire-Rate-Remaining": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+              },
+              "X-Oddswire-Rate-Reset": {
+                "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
+              },
+              "X-Oddswire-Usage-State": {
+                "$ref": "#/components/headers/X-Oddswire-Usage-State"
+              },
+              "X-Request-ID": {
+                "$ref": "#/components/headers/X-Request-ID"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "402": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "405": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "414": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem"
+          },
+          "504": {
+            "$ref": "#/components/responses/Problem"
+          }
+        },
+        "security": [
+          {
+            "ApiKey": []
+          }
+        ],
+        "summary": "Get live match statistics",
+        "x-oddswire-availability": "Requires a supported exact live fixture, in-play source scope and separate match-state permissions. Detailed statistics additionally require the appropriate provider review. Empty coverage can be returned.",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "source": "curl --get --max-time 25 \\\n  --url \"https://api.oddswire.io/v1/statistics\" \\\n  --data-urlencode \"fixture=$FIXTURE_ID\" \\\n  --header \"X-API-Key: $ODDSWIRE_API_KEY\""
+          },
+          {
+            "lang": "Python",
+            "source": "import os\nfrom urllib.parse import urlencode\nfrom urllib.request import Request, build_opener, HTTPRedirectHandler\n\nclass NoRedirect(HTTPRedirectHandler):\n    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        return None\n\nquery = {\"fixture\": os.environ[\"FIXTURE_ID\"]}\nurl = \"https://api.oddswire.io/v1/statistics\" + (\"?\" + urlencode(query) if query else \"\")\nrequest = Request(url, headers={\"X-API-Key\": os.environ[\"ODDSWIRE_API_KEY\"]})\nwith build_opener(NoRedirect).open(request, timeout=25) as response:\n    print(response.read().decode())"
+          },
+          {
+            "lang": "TypeScript",
+            "source": "const required = (name: string) => {\n  const value = process.env[name];\n  if (!value) throw new Error(`Set ${name}`);\n  return value;\n};\nconst url = new URL(\"https://api.oddswire.io/v1/statistics\");\nurl.searchParams.set(\"fixture\", required(\"FIXTURE_ID\"));\nconst response = await fetch(url, {\n  headers: {\"X-API-Key\": required(\"ODDSWIRE_API_KEY\")},\n  redirect: \"error\", signal: AbortSignal.timeout(25_000),\n});\nif (!response.ok) throw new Error(`HTTP ${response.status}`);\nconsole.log(await response.json());"
           }
         ]
       }
@@ -3088,6 +3715,10 @@
           "namespace": {
             "type": "string"
           },
+          "online_until": {
+            "format": "date-time",
+            "type": "string"
+          },
           "quote_slots": {
             "type": "integer"
           },
@@ -3313,6 +3944,9 @@
           "fixture_id": {
             "$ref": "#/components/schemas/ID"
           },
+          "fixture_ref": {
+            "type": "string"
+          },
           "quote_key": {
             "type": "string"
           },
@@ -3524,6 +4158,9 @@
           "quota": {
             "$ref": "#/components/schemas/Summary"
           },
+          "rate_limit": {
+            "$ref": "#/components/schemas/DataRate"
+          },
           "recent_requests": {
             "items": {
               "$ref": "#/components/schemas/Request"
@@ -3665,7 +4302,8 @@
             "enum": [
               "unconfigured",
               "active",
-              "exhausted"
+              "exhausted",
+              "unlimited"
             ],
             "type": "string"
           },
@@ -3682,6 +4320,40 @@
           "overage_enabled",
           "overage_budget",
           "cycle_kind"
+        ],
+        "type": "object"
+      },
+      "DataRate": {
+        "additionalProperties": false,
+        "properties": {
+          "admitted": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "remaining": {
+            "type": "integer"
+          },
+          "resets_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "throttled": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "limit",
+          "admitted",
+          "remaining",
+          "throttled",
+          "observed_at",
+          "resets_at"
         ],
         "type": "object"
       },
@@ -3816,6 +4488,9 @@
           "entitled": {
             "type": "boolean"
           },
+          "football_delivery": {
+            "$ref": "#/components/schemas/FootballDeliveryHealth"
+          },
           "id": {
             "type": "string"
           },
@@ -3856,6 +4531,9 @@
               "offline",
               "unknown"
             ],
+            "type": "string"
+          },
+          "status_reason": {
             "type": "string"
           },
           "status_valid_until": {
@@ -3909,6 +4587,42 @@
           "sport",
           "name",
           "market",
+          "valid_until"
+        ],
+        "type": "object"
+      },
+      "FootballDeliveryHealth": {
+        "additionalProperties": false,
+        "properties": {
+          "observed_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "since": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "ok",
+              "degraded",
+              "down"
+            ],
+            "type": "string"
+          },
+          "valid_until": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "reason",
+          "since",
+          "observed_at",
           "valid_until"
         ],
         "type": "object"
@@ -4136,6 +4850,9 @@
           },
           "result": {
             "$ref": "#/components/schemas/FairResult"
+          },
+          "settlement": {
+            "$ref": "#/components/schemas/SettlementResult"
           }
         },
         "required": [
@@ -4547,7 +5264,7 @@
         "additionalProperties": false,
         "properties": {
           "depth": {
-            "maximum": 3,
+            "maximum": 5,
             "type": "integer"
           },
           "fixture_id": {
@@ -4660,6 +5377,473 @@
           "unavailable"
         ],
         "type": "string"
+      },
+      "SettlementResult": {
+        "additionalProperties": false,
+        "properties": {
+          "comparisons": {
+            "items": {
+              "$ref": "#/components/schemas/SettlementPairComparison"
+            },
+            "type": "array"
+          },
+          "fixture_id": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "normal_finish": {
+            "$ref": "#/components/schemas/SettlementNormalFinish"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "review_id": {
+            "type": "string"
+          },
+          "review_revision": {
+            "type": "integer"
+          },
+          "review_sha256": {
+            "type": "string"
+          },
+          "reviewed_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/SettlementScope"
+          },
+          "settlement_compatibility_verified": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "same_bet",
+              "differs",
+              "unverified"
+            ],
+            "type": "string"
+          },
+          "valid_until": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "venues": {
+            "items": {
+              "$ref": "#/components/schemas/SettlementVenue"
+            },
+            "type": "array"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "settlement_compatibility_verified",
+          "reason",
+          "version",
+          "scope",
+          "venues",
+          "comparisons"
+        ],
+        "type": "object"
+      },
+      "SettlementPairComparison": {
+        "additionalProperties": false,
+        "properties": {
+          "differences": {
+            "items": {
+              "$ref": "#/components/schemas/SettlementPayoutDifference"
+            },
+            "type": "array"
+          },
+          "left_source_id": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "normal_finish": {
+            "$ref": "#/components/schemas/SettlementNormalFinish"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "regulation_payout_status": {
+            "enum": [
+              "one_hot_match",
+              "differs",
+              "unverified"
+            ],
+            "type": "string"
+          },
+          "right_source_id": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "settlement_compatibility_verified": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "same_bet",
+              "differs",
+              "unverified"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "settlement_compatibility_verified",
+          "reason",
+          "left_source_id",
+          "right_source_id",
+          "regulation_payout_status",
+          "differences"
+        ],
+        "type": "object"
+      },
+      "SettlementPayoutDifference": {
+        "additionalProperties": false,
+        "properties": {
+          "left_payout": {
+            "$ref": "#/components/schemas/SettlementPayout"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "right_payout": {
+            "$ref": "#/components/schemas/SettlementPayout"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/SettlementScenario"
+          }
+        },
+        "required": [
+          "scenario",
+          "outcome",
+          "left_payout",
+          "right_payout"
+        ],
+        "type": "object"
+      },
+      "SettlementPayout": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "type": "string"
+          },
+          "fraction": {
+            "$ref": "#/components/schemas/Decimal"
+          },
+          "kind": {
+            "enum": [
+              "win",
+              "loss",
+              "stake_refund",
+              "contract_fraction",
+              "last_fair_price"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "SettlementScenario": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "condition"
+        ],
+        "type": "object"
+      },
+      "SettlementNormalFinish": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "same",
+              "same_except_rare",
+              "differs"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "SettlementScope": {
+        "additionalProperties": false,
+        "properties": {
+          "competition": {
+            "type": "string"
+          },
+          "family": {
+            "$ref": "#/components/schemas/Family"
+          },
+          "line_quarters": {
+            "type": "integer"
+          },
+          "period": {
+            "$ref": "#/components/schemas/Period"
+          },
+          "shared_fixture": {
+            "$ref": "#/components/schemas/SettlementFixture"
+          }
+        },
+        "required": [
+          "competition",
+          "family",
+          "period"
+        ],
+        "type": "object"
+      },
+      "SettlementFixture": {
+        "additionalProperties": false,
+        "properties": {
+          "authority_epoch": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "authority_epoch",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "SettlementVenue": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_state": {
+            "enum": [
+              "unreviewed",
+              "rule_changed",
+              "published_default",
+              "published_default_match",
+              "retained_review",
+              "observed_rule_match"
+            ],
+            "type": "string"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/SettlementRule"
+          },
+          "source_id": {
+            "$ref": "#/components/schemas/ID"
+          }
+        },
+        "required": [
+          "source_id",
+          "evidence_state"
+        ],
+        "type": "object"
+      },
+      "SettlementRule": {
+        "additionalProperties": false,
+        "properties": {
+          "authority": {
+            "enum": [
+              "exact_contract",
+              "published_default"
+            ],
+            "type": "string"
+          },
+          "contracts": {
+            "items": {
+              "$ref": "#/components/schemas/SettlementContract"
+            },
+            "type": "array"
+          },
+          "coverage_complete": {
+            "type": "boolean"
+          },
+          "instrument": {
+            "enum": [
+              "binary_yes",
+              "sportsbook_three_way"
+            ],
+            "type": "string"
+          },
+          "native_fixture_id": {
+            "type": "string"
+          },
+          "outstanding": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "payouts": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SettlementVector"
+            },
+            "type": "object"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/SettlementProvenance"
+          },
+          "region": {
+            "type": "string"
+          },
+          "reviewed_regulation_default": {
+            "type": "boolean"
+          },
+          "series": {
+            "type": "string"
+          },
+          "settlement_unit": {
+            "type": "string"
+          },
+          "source_id": {
+            "$ref": "#/components/schemas/ID"
+          },
+          "terms": {
+            "$ref": "#/components/schemas/SettlementTerms"
+          },
+          "venue": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "venue",
+          "region",
+          "instrument",
+          "settlement_unit",
+          "native_fixture_id",
+          "authority",
+          "provenance",
+          "terms",
+          "contracts",
+          "payouts",
+          "coverage_complete"
+        ],
+        "type": "object"
+      },
+      "SettlementContract": {
+        "additionalProperties": false,
+        "properties": {
+          "market_id": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "overrides": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SettlementPayout"
+            },
+            "type": "object"
+          },
+          "rules_sha256": {
+            "type": "string"
+          },
+          "selection_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome",
+          "market_id"
+        ],
+        "type": "object"
+      },
+      "SettlementVector": {
+        "additionalProperties": false,
+        "properties": {
+          "away": {
+            "$ref": "#/components/schemas/SettlementPayout"
+          },
+          "draw": {
+            "$ref": "#/components/schemas/SettlementPayout"
+          },
+          "home": {
+            "$ref": "#/components/schemas/SettlementPayout"
+          }
+        },
+        "required": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "type": "object"
+      },
+      "SettlementProvenance": {
+        "additionalProperties": false,
+        "properties": {
+          "publication": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "publication",
+          "revision",
+          "reference"
+        ],
+        "type": "object"
+      },
+      "SettlementTerms": {
+        "additionalProperties": false,
+        "properties": {
+          "abandonment": {
+            "type": "string"
+          },
+          "draw": {
+            "type": "string"
+          },
+          "payout_timing": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "postponement": {
+            "type": "string"
+          },
+          "resolution_source": {
+            "type": "string"
+          },
+          "void_refund": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "period",
+          "draw",
+          "abandonment",
+          "postponement",
+          "void_refund",
+          "resolution_source",
+          "payout_timing"
+        ],
+        "type": "object"
       },
       "CurrentFixturesPage": {
         "additionalProperties": false,
@@ -5202,11 +6386,33 @@
       "CurrentOdds": {
         "additionalProperties": false,
         "properties": {
+          "available_size": {
+            "$ref": "#/components/schemas/Decimal"
+          },
           "bookmaker_id": {
             "type": "string"
           },
+          "buy_fill_estimates": {
+            "items": {
+              "$ref": "#/components/schemas/FillEstimate"
+            },
+            "maxItems": 2,
+            "type": "array"
+          },
           "evidence": {
             "$ref": "#/components/schemas/DatasetEvidence"
+          },
+          "fee_model": {
+            "enum": [
+              "polymarket_taker_exponent_1",
+              "kalshi_quadratic_taker",
+              "native_schedule_unreviewed",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "fee_rate": {
+            "$ref": "#/components/schemas/Decimal"
           },
           "fixture_id": {
             "type": "string"
@@ -5267,6 +6473,24 @@
           "player_prop": {
             "type": "boolean"
           },
+          "price_after_fees": {
+            "$ref": "#/components/schemas/Decimal",
+            "description": "Estimated one-unit taker buy cost at an ask or net sell proceeds at a bid, in price_currency per unit."
+          },
+          "price_currency": {
+            "enum": [
+              "USDC",
+              "USD"
+            ],
+            "type": "string"
+          },
+          "quote_depth": {
+            "$ref": "#/components/schemas/Depth"
+          },
+          "quote_side": {
+            "$ref": "#/components/schemas/Side",
+            "description": "Normalized prediction-market quote side. Existing native side is preserved."
+          },
           "selection_id": {
             "type": "string"
           },
@@ -5280,6 +6504,13 @@
             "$ref": "#/components/schemas/SharedFixtureIdentity"
           },
           "side": {
+            "type": "string"
+          },
+          "size_unit": {
+            "enum": [
+              "currency",
+              "contracts"
+            ],
             "type": "string"
           },
           "source_id": {
@@ -5340,6 +6571,56 @@
         ],
         "type": "object"
       },
+      "FillEstimate": {
+        "additionalProperties": false,
+        "properties": {
+          "budget": {
+            "$ref": "#/components/schemas/Decimal"
+          },
+          "currency": {
+            "enum": [
+              "USDC",
+              "USD"
+            ],
+            "type": "string"
+          },
+          "filled_size": {
+            "$ref": "#/components/schemas/Decimal"
+          },
+          "levels_used": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "filled",
+              "partial",
+              "unfilled",
+              "unavailable"
+            ],
+            "type": "string"
+          },
+          "total_fees": {
+            "$ref": "#/components/schemas/Decimal"
+          },
+          "unfilled_budget": {
+            "$ref": "#/components/schemas/Decimal"
+          },
+          "weighted_price_after_fees": {
+            "$ref": "#/components/schemas/Decimal"
+          }
+        },
+        "required": [
+          "budget",
+          "currency",
+          "status"
+        ],
+        "type": "object"
+      },
       "NativeMarketCategory": {
         "additionalProperties": false,
         "properties": {
@@ -5386,6 +6667,48 @@
         ],
         "type": "object"
       },
+      "Depth": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "fresh_until": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "levels": {
+            "items": {
+              "$ref": "#/components/schemas/Level"
+            },
+            "maxItems": 5,
+            "type": "array"
+          }
+        },
+        "required": [
+          "levels",
+          "confirmed_at",
+          "fresh_until"
+        ],
+        "type": "object"
+      },
+      "Level": {
+        "additionalProperties": false,
+        "properties": {
+          "price": {
+            "$ref": "#/components/schemas/Decimal"
+          },
+          "size": {
+            "$ref": "#/components/schemas/Decimal"
+          }
+        },
+        "required": [
+          "price",
+          "size"
+        ],
+        "type": "object"
+      },
       "ParticipantsPage": {
         "additionalProperties": false,
         "properties": {
@@ -5409,6 +6732,314 @@
           "data",
           "missing",
           "meta"
+        ],
+        "type": "object"
+      },
+      "MatchStatePage": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/MatchState"
+            },
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "missing": {
+            "items": {
+              "$ref": "#/components/schemas/Missing"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "data",
+          "missing",
+          "meta"
+        ],
+        "type": "object"
+      },
+      "MatchState": {
+        "additionalProperties": false,
+        "properties": {
+          "away": {
+            "type": "string"
+          },
+          "bookmaker_id": {
+            "type": "string"
+          },
+          "cache_age_seconds": {
+            "type": "integer"
+          },
+          "capture_id": {
+            "type": "string"
+          },
+          "clock": {
+            "$ref": "#/components/schemas/MatchClock"
+          },
+          "detailed_statistics": {
+            "$ref": "#/components/schemas/DetailedMatchStatistics"
+          },
+          "fixture_id": {
+            "type": "string"
+          },
+          "fixture_ref": {
+            "type": "string"
+          },
+          "fresh_until": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "home": {
+            "type": "string"
+          },
+          "received_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "score": {
+            "$ref": "#/components/schemas/MatchScore"
+          },
+          "sport": {
+            "type": "string"
+          },
+          "statistics": {
+            "items": {
+              "$ref": "#/components/schemas/MatchStatistic"
+            },
+            "type": "array"
+          },
+          "statistics_version": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bookmaker_id",
+          "sport",
+          "fixture_id",
+          "status",
+          "home",
+          "away",
+          "capture_id",
+          "received_at",
+          "fresh_until",
+          "cache_age_seconds"
+        ],
+        "type": "object"
+      },
+      "MatchClock": {
+        "additionalProperties": false,
+        "properties": {
+          "minute": {
+            "type": "integer"
+          },
+          "period": {
+            "type": "string"
+          },
+          "running": {
+            "type": "boolean"
+          },
+          "second": {
+            "type": "integer"
+          },
+          "source_version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "minute",
+          "second",
+          "period",
+          "running"
+        ],
+        "type": "object"
+      },
+      "DetailedMatchStatistics": {
+        "additionalProperties": false,
+        "properties": {
+          "away": {
+            "type": "string"
+          },
+          "capture_id": {
+            "type": "string"
+          },
+          "context_capture_id": {
+            "type": "string"
+          },
+          "delta_frame": {
+            "type": "boolean"
+          },
+          "fixture_ref": {
+            "type": "string"
+          },
+          "fresh_until": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "game_clock_seconds": {
+            "type": "integer"
+          },
+          "home": {
+            "type": "string"
+          },
+          "native_elapsed_timestamp": {
+            "type": "integer"
+          },
+          "native_league_id": {
+            "type": "string"
+          },
+          "native_match_id": {
+            "type": "string"
+          },
+          "native_series_id": {
+            "type": "string"
+          },
+          "native_started_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "period": {
+            "type": "integer"
+          },
+          "players": {
+            "items": {
+              "$ref": "#/components/schemas/DetailedPlayerStatistic"
+            },
+            "type": "array"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "received_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "teams": {
+            "items": {
+              "$ref": "#/components/schemas/DetailedTeamStatistic"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "provider",
+          "fixture_ref",
+          "home",
+          "away",
+          "starts_at",
+          "native_match_id",
+          "capture_id",
+          "context_capture_id",
+          "received_at",
+          "fresh_until",
+          "teams",
+          "players"
+        ],
+        "type": "object"
+      },
+      "DetailedPlayerStatistic": {
+        "additionalProperties": false,
+        "properties": {
+          "hero_id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "native_player_id": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string"
+          },
+          "statistics": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "side",
+          "native_player_id",
+          "statistics"
+        ],
+        "type": "object"
+      },
+      "DetailedTeamStatistic": {
+        "additionalProperties": false,
+        "properties": {
+          "native_team_id": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string"
+          },
+          "statistics": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "side",
+          "native_team_id",
+          "statistics"
+        ],
+        "type": "object"
+      },
+      "MatchScore": {
+        "additionalProperties": false,
+        "properties": {
+          "away": {
+            "type": "string"
+          },
+          "home": {
+            "type": "string"
+          },
+          "source_version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "home",
+          "away"
+        ],
+        "type": "object"
+      },
+      "MatchStatistic": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "period": {
+            "type": "integer"
+          },
+          "side": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "side",
+          "value"
         ],
         "type": "object"
       },
@@ -5810,6 +7441,24 @@
           "type": "string"
         }
       },
+      "X-Oddswire-Rate-Limit": {
+        "description": "Effective workspace data request limit per UTC minute.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "X-Oddswire-Rate-Remaining": {
+        "description": "Workspace requests left in this UTC minute at admission.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "X-Oddswire-Rate-Reset": {
+        "description": "End of the current UTC rate window in RFC3339.",
+        "schema": {
+          "type": "string"
+        }
+      },
       "X-Oddswire-Usage-State": {
         "description": "Account-scoped admission snapshot where authenticated: remaining excludes holds; used counts settled calls. Cost 1 reserves one credit; actual charge settles only after completed response delivery. Inspect free account/usage by request ID for final state. UTC reset is RFC3339; overage is off. Unknown credentials disclose no account counters.",
         "schema": {
@@ -5857,6 +7506,15 @@
           },
           "X-Oddswire-Overage": {
             "$ref": "#/components/headers/X-Oddswire-Overage"
+          },
+          "X-Oddswire-Rate-Limit": {
+            "$ref": "#/components/headers/X-Oddswire-Rate-Limit"
+          },
+          "X-Oddswire-Rate-Remaining": {
+            "$ref": "#/components/headers/X-Oddswire-Rate-Remaining"
+          },
+          "X-Oddswire-Rate-Reset": {
+            "$ref": "#/components/headers/X-Oddswire-Rate-Reset"
           },
           "X-Oddswire-Usage-State": {
             "$ref": "#/components/headers/X-Oddswire-Usage-State"

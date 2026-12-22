@@ -3,7 +3,7 @@ title: "In-play availability"
 description: "Distinguish pregame updates, live markets and streaming access."
 ---
 
-Current customer coverage is pregame. Check [Availability and coverage](/availability) for the product status and [Coverage](https://oddswire.io/app/coverage) for your workspace scope.
+Explicitly approved live scopes now include football, tennis and basketball, alongside the CS2 and Dota 2 evaluation. Detailed match-statistics availability varies by title and provider. Check [Availability and coverage](/availability) for the product status and [Coverage](https://oddswire.io/app/coverage) for your workspace scope.
 
 ## Read the event phase
 
@@ -18,4 +18,4 @@ In-play markets follow a match after it starts. Receipt of a WebSocket update de
 
 ## Check access before filtering live markets
 
-Check the source’s `inplay.mode`, the currently supported markets and your explicit permissions. Scores, game clocks and results are outside the odds endpoints’ published scope. If a live market is unavailable, show that state and keep its former pregame price out of the current view. [Handle missing data](/missing-odds-data) · [Talk to Support](/support)
+Check the source’s `inplay.mode`, the currently supported markets and your explicit permissions. Use the separate [live scores and statistics endpoints](/match-statistics) for available match state. Select `phase=live` with an explicit supported bookmaker or exact fixture reference. If a live market is unavailable, show that state and keep its former pregame price out of the current view. [Handle missing data](/missing-odds-data) · [Talk to Support](/support)

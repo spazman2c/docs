@@ -68,6 +68,12 @@
         "connection_limit": {
           "type": "integer"
         },
+        "current_odds": {
+          "items": {
+            "$ref": "#/$defs/CurrentOdds"
+          },
+          "type": "array"
+        },
         "cursor": {
           "type": "string"
         },
@@ -98,6 +104,12 @@
         },
         "id": {
           "type": "string"
+        },
+        "match_states": {
+          "items": {
+            "$ref": "#/$defs/MatchState"
+          },
+          "type": "array"
         },
         "missing": {
           "items": {
@@ -132,6 +144,7 @@
           "enum": [
             "hello",
             "dataset_snapshot",
+            "current_snapshot",
             "snapshot",
             "delta",
             "state",
@@ -208,6 +221,16 @@
         "age_seconds": {
           "type": "number"
         },
+        "available_size": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "buy_fill_estimates": {
+          "items": {
+            "$ref": "#/$defs/FillEstimate"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
         "delivery": {
           "$ref": "#/$defs/PriceDelivery"
         },
@@ -234,6 +257,18 @@
               "type": "null"
             }
           ]
+        },
+        "fee_model": {
+          "enum": [
+            "polymarket_taker_exponent_1",
+            "kalshi_quadratic_taker",
+            "native_schedule_unreviewed",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "fee_rate": {
+          "$ref": "#/$defs/Decimal"
         },
         "fixture_id": {
           "$ref": "#/$defs/ID"
@@ -272,10 +307,37 @@
         "outcome": {
           "$ref": "#/$defs/Outcome"
         },
+        "price_after_fees": {
+          "$ref": "#/$defs/Decimal",
+          "description": "Estimated one-unit taker buy cost at an ask or net sell proceeds at a bid, in price_currency per unit."
+        },
+        "price_currency": {
+          "enum": [
+            "USDC",
+            "USD"
+          ],
+          "type": "string"
+        },
+        "quote_depth": {
+          "$ref": "#/$defs/Depth"
+        },
         "quote_key": {
           "type": "string"
         },
+        "quote_side": {
+          "$ref": "#/$defs/Side",
+          "description": "Normalized prediction-market quote side. Existing native side is preserved."
+        },
         "reason": {
+          "type": "string"
+        },
+        "shared_fixture": {
+          "$ref": "#/$defs/SharedFixtureIdentity"
+        },
+        "size_unit": {
+          "enum": [
+            "contracts"
+          ],
           "type": "string"
         },
         "source_swapped": {
@@ -355,6 +417,60 @@
       ],
       "type": "object"
     },
+    "Decimal": {
+      "pattern": "^(0|[1-9][0-9]{0,15})\\.[0-9]{8}$",
+      "type": "string"
+    },
+    "FillEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "currency": {
+          "enum": [
+            "USDC",
+            "USD"
+          ],
+          "type": "string"
+        },
+        "filled_size": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "levels_used": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "filled",
+            "partial",
+            "unfilled",
+            "unavailable"
+          ],
+          "type": "string"
+        },
+        "total_fees": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "unfilled_budget": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "weighted_price_after_fees": {
+          "$ref": "#/$defs/Decimal"
+        }
+      },
+      "required": [
+        "budget",
+        "currency",
+        "status"
+      ],
+      "type": "object"
+    },
     "PriceDelivery": {
       "additionalProperties": false,
       "properties": {
@@ -431,7 +547,7 @@
       "additionalProperties": false,
       "properties": {
         "depth": {
-          "maximum": 3,
+          "maximum": 5,
           "type": "integer"
         },
         "fixture_id": {
@@ -534,10 +650,6 @@
         "native_unit"
       ],
       "type": "object"
-    },
-    "Decimal": {
-      "pattern": "^(0|[1-9][0-9]{0,15})\\.[0-9]{8}$",
-      "type": "string"
     },
     "NativeUnit": {
       "enum": [
@@ -672,6 +784,72 @@
       ],
       "type": "object"
     },
+    "Depth": {
+      "additionalProperties": false,
+      "properties": {
+        "confirmed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "fresh_until": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "levels": {
+          "items": {
+            "$ref": "#/$defs/Level"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "levels",
+        "confirmed_at",
+        "fresh_until"
+      ],
+      "type": "object"
+    },
+    "Level": {
+      "additionalProperties": false,
+      "properties": {
+        "price": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "size": {
+          "$ref": "#/$defs/Decimal"
+        }
+      },
+      "required": [
+        "price",
+        "size"
+      ],
+      "type": "object"
+    },
+    "SharedFixtureIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "authority_epoch": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "swapped": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "authority_epoch",
+        "revision",
+        "swapped"
+      ],
+      "type": "object"
+    },
     "Terms": {
       "additionalProperties": false,
       "properties": {
@@ -703,6 +881,9 @@
             }
           ]
         },
+        "min_order_size": {
+          "type": "string"
+        },
         "rules_sha256": {
           "type": "string"
         }
@@ -714,13 +895,45 @@
       ],
       "type": "object"
     },
-    "DatasetOdds": {
+    "CurrentOdds": {
       "additionalProperties": false,
       "properties": {
+        "available_size": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "bookmaker_id": {
+          "type": "string"
+        },
+        "buy_fill_estimates": {
+          "items": {
+            "$ref": "#/$defs/FillEstimate"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
         "evidence": {
           "$ref": "#/$defs/DatasetEvidence"
         },
+        "fee_model": {
+          "enum": [
+            "polymarket_taker_exponent_1",
+            "kalshi_quadratic_taker",
+            "native_schedule_unreviewed",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "fee_rate": {
+          "$ref": "#/$defs/Decimal"
+        },
         "fixture_id": {
+          "type": "string"
+        },
+        "fixture_ref": {
+          "type": "string"
+        },
+        "fresh_until": {
+          "format": "date-time",
           "type": "string"
         },
         "identity_scope": {
@@ -748,6 +961,9 @@
         "market_name": {
           "type": "string"
         },
+        "native_market_category": {
+          "$ref": "#/$defs/NativeMarketCategory"
+        },
         "original": {
           "type": "object"
         },
@@ -760,8 +976,32 @@
         "period": {
           "type": "string"
         },
+        "phase": {
+          "type": "string"
+        },
         "player_identity_verified": {
           "type": "boolean"
+        },
+        "player_prop": {
+          "type": "boolean"
+        },
+        "price_after_fees": {
+          "$ref": "#/$defs/Decimal",
+          "description": "Estimated one-unit taker buy cost at an ask or net sell proceeds at a bid, in price_currency per unit."
+        },
+        "price_currency": {
+          "enum": [
+            "USDC",
+            "USD"
+          ],
+          "type": "string"
+        },
+        "quote_depth": {
+          "$ref": "#/$defs/Depth"
+        },
+        "quote_side": {
+          "$ref": "#/$defs/Side",
+          "description": "Normalized prediction-market quote side. Existing native side is preserved."
         },
         "selection_id": {
           "type": "string"
@@ -772,11 +1012,31 @@
         "settlement_compatibility_verified": {
           "type": "boolean"
         },
+        "shared_fixture": {
+          "$ref": "#/$defs/SharedFixtureIdentity"
+        },
         "side": {
           "type": "string"
         },
+        "size_unit": {
+          "enum": [
+            "currency",
+            "contracts"
+          ],
+          "type": "string"
+        },
         "source_id": {
-          "$ref": "#/$defs/ID"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ID"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sport": {
+          "type": "string"
         },
         "state": {
           "type": "string"
@@ -815,7 +1075,11 @@
         "player_identity_verified",
         "settlement_compatibility_verified",
         "evidence",
-        "original"
+        "original",
+        "bookmaker_id",
+        "sport",
+        "fresh_until",
+        "fixture_ref"
       ],
       "type": "object"
     },
@@ -878,9 +1142,61 @@
       ],
       "type": "object"
     },
+    "NativeMarketCategory": {
+      "additionalProperties": false,
+      "properties": {
+        "declared_variant": {
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "1x2",
+            "total",
+            "handicap"
+          ],
+          "type": "string"
+        },
+        "native_period": {
+          "type": "string"
+        },
+        "review_sha256": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "game",
+            "team"
+          ],
+          "type": "string"
+        },
+        "statistic": {
+          "enum": [
+            "goals",
+            "points",
+            "bookings",
+            "corners"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "family",
+        "statistic",
+        "scope",
+        "native_period",
+        "review_sha256"
+      ],
+      "type": "object"
+    },
     "DatasetParticipant": {
       "additionalProperties": false,
       "properties": {
+        "external_ids": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
         "fixture_id": {
           "type": "string"
         },
@@ -940,9 +1256,452 @@
       ],
       "type": "object"
     },
+    "DatasetOdds": {
+      "additionalProperties": false,
+      "properties": {
+        "available_size": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "buy_fill_estimates": {
+          "items": {
+            "$ref": "#/$defs/FillEstimate"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "evidence": {
+          "$ref": "#/$defs/DatasetEvidence"
+        },
+        "fee_model": {
+          "enum": [
+            "polymarket_taker_exponent_1",
+            "kalshi_quadratic_taker",
+            "native_schedule_unreviewed",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "fee_rate": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "fixture_id": {
+          "type": "string"
+        },
+        "identity_scope": {
+          "type": "string"
+        },
+        "line": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "line_unit": {
+          "type": "string"
+        },
+        "market_class": {
+          "type": "string"
+        },
+        "market_id": {
+          "type": "string"
+        },
+        "market_name": {
+          "type": "string"
+        },
+        "native_market_category": {
+          "$ref": "#/$defs/NativeMarketCategory"
+        },
+        "original": {
+          "type": "object"
+        },
+        "participants": {
+          "items": {
+            "$ref": "#/$defs/DatasetParticipant"
+          },
+          "type": "array"
+        },
+        "period": {
+          "type": "string"
+        },
+        "player_identity_verified": {
+          "type": "boolean"
+        },
+        "price_after_fees": {
+          "$ref": "#/$defs/Decimal",
+          "description": "Estimated one-unit taker buy cost at an ask or net sell proceeds at a bid, in price_currency per unit."
+        },
+        "price_currency": {
+          "enum": [
+            "USDC",
+            "USD"
+          ],
+          "type": "string"
+        },
+        "quote_depth": {
+          "$ref": "#/$defs/Depth"
+        },
+        "quote_side": {
+          "$ref": "#/$defs/Side",
+          "description": "Normalized prediction-market quote side. Existing native side is preserved."
+        },
+        "selection_id": {
+          "type": "string"
+        },
+        "selection_name": {
+          "type": "string"
+        },
+        "settlement_compatibility_verified": {
+          "type": "boolean"
+        },
+        "shared_fixture": {
+          "$ref": "#/$defs/SharedFixtureIdentity"
+        },
+        "side": {
+          "type": "string"
+        },
+        "size_unit": {
+          "enum": [
+            "currency",
+            "contracts"
+          ],
+          "type": "string"
+        },
+        "source_id": {
+          "$ref": "#/$defs/ID"
+        },
+        "state": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "line",
+        "line_unit",
+        "side",
+        "fixture_id",
+        "identity_scope",
+        "source_id",
+        "market_id",
+        "selection_id",
+        "market_name",
+        "selection_name",
+        "market_class",
+        "period",
+        "unit",
+        "value",
+        "state",
+        "participants",
+        "player_identity_verified",
+        "settlement_compatibility_verified",
+        "evidence",
+        "original"
+      ],
+      "type": "object"
+    },
+    "MatchState": {
+      "additionalProperties": false,
+      "properties": {
+        "away": {
+          "type": "string"
+        },
+        "bookmaker_id": {
+          "type": "string"
+        },
+        "cache_age_seconds": {
+          "type": "integer"
+        },
+        "capture_id": {
+          "type": "string"
+        },
+        "clock": {
+          "$ref": "#/$defs/MatchClock"
+        },
+        "detailed_statistics": {
+          "$ref": "#/$defs/DetailedMatchStatistics"
+        },
+        "fixture_id": {
+          "type": "string"
+        },
+        "fixture_ref": {
+          "type": "string"
+        },
+        "fresh_until": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "home": {
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "score": {
+          "$ref": "#/$defs/MatchScore"
+        },
+        "sport": {
+          "type": "string"
+        },
+        "statistics": {
+          "items": {
+            "$ref": "#/$defs/MatchStatistic"
+          },
+          "type": "array"
+        },
+        "statistics_version": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bookmaker_id",
+        "sport",
+        "fixture_id",
+        "status",
+        "home",
+        "away",
+        "capture_id",
+        "received_at",
+        "fresh_until",
+        "cache_age_seconds"
+      ],
+      "type": "object"
+    },
+    "MatchClock": {
+      "additionalProperties": false,
+      "properties": {
+        "minute": {
+          "type": "integer"
+        },
+        "period": {
+          "type": "string"
+        },
+        "running": {
+          "type": "boolean"
+        },
+        "second": {
+          "type": "integer"
+        },
+        "source_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "minute",
+        "second",
+        "period",
+        "running"
+      ],
+      "type": "object"
+    },
+    "DetailedMatchStatistics": {
+      "additionalProperties": false,
+      "properties": {
+        "away": {
+          "type": "string"
+        },
+        "capture_id": {
+          "type": "string"
+        },
+        "context_capture_id": {
+          "type": "string"
+        },
+        "delta_frame": {
+          "type": "boolean"
+        },
+        "fixture_ref": {
+          "type": "string"
+        },
+        "fresh_until": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "game_clock_seconds": {
+          "type": "integer"
+        },
+        "home": {
+          "type": "string"
+        },
+        "native_elapsed_timestamp": {
+          "type": "integer"
+        },
+        "native_league_id": {
+          "type": "string"
+        },
+        "native_match_id": {
+          "type": "string"
+        },
+        "native_series_id": {
+          "type": "string"
+        },
+        "native_started_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "players": {
+          "items": {
+            "$ref": "#/$defs/DetailedPlayerStatistic"
+          },
+          "type": "array"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "starts_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "teams": {
+          "items": {
+            "$ref": "#/$defs/DetailedTeamStatistic"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "provider",
+        "fixture_ref",
+        "home",
+        "away",
+        "starts_at",
+        "native_match_id",
+        "capture_id",
+        "context_capture_id",
+        "received_at",
+        "fresh_until",
+        "teams",
+        "players"
+      ],
+      "type": "object"
+    },
+    "DetailedPlayerStatistic": {
+      "additionalProperties": false,
+      "properties": {
+        "hero_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "native_player_id": {
+          "type": "string"
+        },
+        "side": {
+          "type": "string"
+        },
+        "statistics": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "side",
+        "native_player_id",
+        "statistics"
+      ],
+      "type": "object"
+    },
+    "DetailedTeamStatistic": {
+      "additionalProperties": false,
+      "properties": {
+        "native_team_id": {
+          "type": "string"
+        },
+        "side": {
+          "type": "string"
+        },
+        "statistics": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "side",
+        "native_team_id",
+        "statistics"
+      ],
+      "type": "object"
+    },
+    "MatchScore": {
+      "additionalProperties": false,
+      "properties": {
+        "away": {
+          "type": "string"
+        },
+        "home": {
+          "type": "string"
+        },
+        "source_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "home",
+        "away"
+      ],
+      "type": "object"
+    },
+    "MatchStatistic": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "side": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "side",
+        "value"
+      ],
+      "type": "object"
+    },
     "Missing": {
       "additionalProperties": false,
       "properties": {
+        "bookmaker_id": {
+          "type": "string"
+        },
         "detail": {
           "type": "string"
         },
@@ -952,6 +1711,9 @@
         "fixture_id": {
           "$ref": "#/$defs/ID"
         },
+        "fixture_ref": {
+          "type": "string"
+        },
         "quote_key": {
           "type": "string"
         },
@@ -960,6 +1722,9 @@
         },
         "source_id": {
           "$ref": "#/$defs/ID"
+        },
+        "sport": {
+          "type": "string"
         }
       },
       "required": [

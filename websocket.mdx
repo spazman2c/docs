@@ -3,7 +3,7 @@ title: "WebSocket protocol"
 description: "Connect an authorized stream, apply snapshots and deltas, and recover safely."
 ---
 
-Choose a connection path for your runtime, then subscribe to an authorized fixture or competition. You’ll need the WebSockets add-on, `odds` and `websocket` permissions, and the selected source access. Stream messages do not consume REST data credits. [Check your workspace coverage](https://oddswire.io/app/coverage)
+Choose a connection path for your runtime, then subscribe to an authorized scope. Current match subscriptions use exact fixture references. You’ll need the WebSockets add-on, `odds` and `websocket` permissions, and the selected source access. Stream messages do not consume REST data credits. [Check your workspace coverage](https://oddswire.io/app/coverage)
 
 ## Try the workspace WebSocket lab
 
@@ -22,7 +22,28 @@ The keep-connected option reconnects eligible sessions and requests a fresh snap
 
 The server endpoint requires one `X-API-Key` header. Both endpoints use the `oddswire.v1` subprotocol. Use a server-side WebSocket library that can set headers and connect over WSS. Native browser WebSocket constructors cannot provide the required header, and `/v1/ws` rejects origin-bearing upgrades. The separate `/v1/ws/browser` endpoint uses verified-login, single-use first-frame tickets as described below. Never put a key or ticket in a URL or subprotocol.
 
-After the server's `hello`, send a `subscribe` command with an `id` and string-valued `params`. Choose `namespace`, fixture/competition and source IDs from your actual approved discovery scope. Namespace plus fixture(s) or competition(s) is required. There is one active subscription per connection, with no REST `limit` or `cursor` inside `params`. Resume uses the last fully applied opaque cursor at the command's top level.
+After the server's `hello`, send a `subscribe` command with an `id` and string-valued `params`. Choose `namespace` and the supported filters from your approved discovery scope. For the transactional dataset protocol, supply fixture(s) or competition(s) and appropriate source IDs. The current-feed mode uses the exact-fixture parameters below. There is one active subscription per connection, with no REST `limit` or `cursor` inside `params`. Resume uses the last fully applied opaque cursor at the command's top level.
+
+## Current match subscriptions
+
+For the reviewed current-feed match reader, subscribe with the exact fixture references returned by current discovery. This mode supports one to five distinct references per connection and a single subscription. Use `fixture` for one reference, or `fixtures` as a comma-separated string for up to five.
+
+```json
+{
+  "type": "subscribe",
+  "id": "live-match",
+  "params": {
+    "namespace": "current",
+    "fixture": "<fixture_ref from discovery>",
+    "phase": "live",
+    "topic": "match"
+  }
+}
+```
+
+Choose `topic=odds` with `phase=prematch` or `live`; the default is pre-match odds. `scores`, `statistics` and `match` require the live phase. `match` combines eligible current odds, scores and available statistics. Score/statistics access and any supplementary provider review remain independent.
+
+A `current_snapshot` frame has `delivery_mode=snapshot_only` and `replace=true`. Replace the entire current view, including `current_odds`, `match_states` and `missing[]`. Absent arrays or fields withdraw the previous values. Detailed player statistics are nested under a match state's optional `detailed_statistics` where available. Use each original expiry, and keep missing coverage scoped to the affected fixture. There is no resume cursor for current snapshots. Reconnect and subscribe fresh. See [live match data](/match-statistics).
 
 ## Apply state safely
 
@@ -57,7 +78,7 @@ flowchart TD
 
 Current grants, source-purpose rules, expiry and freshness remain enforced. Metadata, mapping, lineage, journal or access changes can require a new snapshot.
 
-The implemented limits are 16 connections per service instance, two per account and one subscription per connection.
+The implemented limits are 16 connections per service instance, two per account and one subscription per connection. Each current snapshot subscription accepts up to five exact fixture references.
 
 Download the [AsyncAPI contract](/asyncapi.json) and [wire schema](/websocket.schema.json). [Data and coverage](/data) explains source freshness and explicit missing data.
 

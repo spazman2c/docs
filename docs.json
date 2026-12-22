@@ -61,11 +61,13 @@
         "tab": "API reference",
         "groups": [
           {
-            "group": "Fixtures and odds",
+            "group": "Fixtures, odds and match data",
             "pages": [
               "reference/listFixtures",
               "reference/getFixture",
               "reference/listOdds",
+              "reference/getScores",
+              "reference/getStatistics",
               "reference/listParticipants"
             ]
           },
@@ -114,6 +116,7 @@
             "pages": [
               "datasets",
               "data",
+              "match-statistics",
               "errors",
               "odds-freshness",
               "missing-odds-data"

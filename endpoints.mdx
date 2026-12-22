@@ -5,7 +5,7 @@ description: "Check access, discover a fixture, and read its current odds from O
 
 Send HTTPS requests to `https://api.oddswire.io` with your workspace’s `X-API-Key` header. Make the free access check first, then use a fixture reference from discovery to request the corresponding odds.
 
-## Try three requests
+## Start with three requests
 
 ```mermaid
 flowchart TD
@@ -21,10 +21,11 @@ flowchart TD
 | 1. [Check API access](/reference/getEntitlements) | A successful response confirms the key works. Use `data[0].features` and `data[0].namespaces` to see the granted scope. |
 | 2. [Find fixtures](/reference/listFixtures) | Choose a supported sport and copy the match’s full `fixture_ref`. Leave `bookmakers` empty to search your account’s accessible books. |
 | 3. [Get odds](/reference/listOdds) | Paste the reference into `fixture`. Read the market, period, price unit and original confirmation time. |
+| Optional. [Get scores](/reference/getScores) or [Get statistics](/reference/getStatistics) | For an approved live fixture, send the same exact reference and read the available match state and original expiry. |
 
 Use **Try it** on a reference page to open the request form. Only **Send** runs the request. Each completed fixture or odds page uses one credit, including an empty result. [Authentication](/authentication#try-a-request-in-the-reference) · [Credits and errors](/errors)
 
-Current fixture and odds list requests use account scope. Supply a dataset only for operations that require `namespace`. After each response, inspect `missing[]` for gaps, `meta.bookmakers` for whole-request coverage, and `meta.next_cursor` for another page. [Request scopes](/datasets#choose-the-request-scope)
+Current fixture and odds list requests use account scope. Supply a dataset only for operations that require `namespace`. For fixture and odds pages, inspect `missing[]` for gaps, `meta.bookmakers` for whole-request coverage, and `meta.next_cursor` for another page. Score and statistics pages use an exact fixture and include explicit missing coverage. [Request scopes](/datasets#choose-the-request-scope)
 
 ## Integrate
 
@@ -32,7 +33,8 @@ Current fixture and odds list requests use account scope. Supply a dataset only 
 | --- | --- |
 | Run requests from a terminal | [cURL quick start](/quickstart-curl) or the [Oddswire CLI](/cli) |
 | Fetch a page from your app | [Python](/quickstart-python) or [TypeScript](/quickstart-typescript) |
-| Follow authorized price updates | [WebSocket protocol](/websocket) |
+| Read approved live scores and statistics | [Live match data](/match-statistics) |
+| Follow authorized odds and match updates | [WebSocket protocol](/websocket) |
 | Process signed alert deliveries | [Signed alert webhooks](/webhooks) |
 
 ## Supported bookmakers

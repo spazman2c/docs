@@ -32,6 +32,8 @@ Use the rows that meet your feature’s eligibility checks. For a calculation th
 
 Use the free [access check](/reference/getEntitlements) and [coverage check](/reference/getAccountCoverage) before widening a metered query. A completed canonical page can use a credit even when it is empty. See [credit rules](/errors#credits-and-uncertain-delivery) for native pages and uncertain delivery.
 
+When a live score or detailed match statistic is missing, keep the original fixture identity and check its own `fresh_until`. A quote can remain available while an independent statistic has expired. Follow [live match data](/match-statistics) for score and statistics coverage.
+
 ## Check your implementation
 
 Verify empty and partial responses, stale quotes, suspensions, and a paginated response that changes during traversal. Keep `missing[]` reasons even when you can display some rows. [Odds fields](/reference/listOdds) · [Freshness](/odds-freshness)

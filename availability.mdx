@@ -69,6 +69,7 @@ Sign in to [your workspace](https://oddswire.io/app) and check [Coverage](https:
 | Workspace, keys, usage and coverage | Available after verified signup, according to your role |
 | [Fixtures and saved matches](/fixtures) | Explicit fixture and odds requests need source access and credits; saving references is free |
 | [REST API and Try it](/endpoints) | Data requires an enabled dataset, source scope and allocation |
+| [Live scores and match statistics](/match-statistics) | Available in explicitly approved match-state scopes. Detailed provider statistics require separate enablement. |
 | [Terminal](/terminal) | Active add-ons and appropriate display permissions required |
 | [+EV finder](/ev-finder) | Requires eligible independent references for the selected market; unavailable references produce no edge |
 | [Bet tracker](/bet-tracker) | Manual records, CSV import, settlement and export; active add-on required; verified CLV currently unavailable |
@@ -76,13 +77,13 @@ Sign in to [your workspace](https://oddswire.io/app) and check [Coverage](https:
 | [Discord posts](/discord) | Updating messages for supported selections; active add-on and outbound source permission required |
 | [WebSockets](/websocket) | Separate add-on and stream permissions; not automatically included with REST access |
 | [Hosted MCP](/mcp-client) | Available with compatible OAuth or API-key clients; existing account data access and credits apply |
-| [In-play](/inplay) | Not currently available for customer use |
+| [In-play](/inplay) | Live odds and selected match states verified for scoped evaluations; customer activation depends on explicit live permissions. |
 | [Client libraries](/packages) | Use standard HTTP quick starts; official registry packages are not yet published |
 | Checkout | Not generally available; follow the billing state shown in your workspace |
 
 ## Current sport scope
 
-Across all bookmakers and signup/plan choices, the current sport scope is **Football (Soccer), F1, Horse Racing, UFC, Basketball, Cricket and Tennis**. Coverage remains source-dependent. UFC does not include other MMA events, and F1 does not include other motorsport. Archived sports remain part of historical evidence; they are not current selectable coverage.
+The public plan catalogue lists current sports and prices below. Football (Soccer), F1, Horse Racing, UFC, Basketball, Cricket and Tennis are the general catalogue scope. Counter-Strike 2 (`esports-counter-strike`) and Dota 2 (`esports-dota`) are additional account-scoped evaluation titles. Their pre-match odds have been verified, and Dota 2 live odds, scores and detailed statistics have also passed live API and WebSocket checks. Live NBA and CS2 acceptance remains in progress. Consult [match statistics](/match-statistics) for observed fields and limits. Coverage remains source-dependent, including competition scope. UFC and F1 refer to those specific sports.
 
 ## Current catalogue and estimates
 
@@ -96,6 +97,6 @@ Catalogue membership does not guarantee complete league coverage, in-play suppor
 
 Run a free [entitlements check](/reference/getEntitlements). Choose only returned scopes, preserve dataset and source identity, and inspect every `missing[]` entry. A source outage or expired permission can withdraw prices independently of your selected plan.
 
-Current customer data supports pregame analysis and explicit queries. Pregame prices can update continuously without the In-play option; actual update speed depends on the source and delivery status. There is no published production latency, continuous coverage or high-frequency trading commitment. MCP is for explicit questions rather than automatic price polling.
+Current account data supports pregame analysis, explicit queries and separately enabled live coverage. Pregame prices can update continuously without the In-play option; actual update speed depends on the source and delivery status. There is no published production latency, continuous coverage or high-frequency trading commitment. MCP is for explicit questions rather than automatic price polling.
 
 A free data allowance is not open for general activation. For access or permitted display/redistribution, [contact support](mailto:admin@oddswire.io) with your requirements. Do not send credentials.

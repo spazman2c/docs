@@ -1,0 +1,73 @@
+---
+title: "Live scores and match statistics"
+description: "Discover an authorized live fixture and read scores, match statistics and eligible player details."
+---
+
+Use the current account feed for live fixtures, odds, scores and match statistics in an approved scope. [Availability and coverage](/availability) describes the supported evaluation and account requirements. Your account needs the corresponding live source access and separate score or statistics permission.
+
+## Discover the live fixture
+
+Start with the free [access check](/reference/getEntitlements). Choose a supported sport and one explicitly permitted bookmaker from the returned scope. The current live match reader accepts BetRivers PA for football, basketball and tennis, and reviewed Betway fixtures for basketball, CS2 and Dota 2.
+
+| Title | Current sport slug |
+| --- | --- |
+| Football (soccer) | `football` |
+| Tennis | `tennis` |
+| Basketball, including NBA | `basketball` |
+| Counter-Strike 2 | `esports-counter-strike` |
+| Dota 2 | `esports-dota` |
+
+Set `ODDSWIRE_API_KEY`, `ODDSWIRE_BOOKMAKER` and `ODDSWIRE_SPORT` in your server environment using your own approved scope. Request live fixtures. Each completed fixture page costs one credit.
+
+```bash
+curl --get --max-time 25 \
+  --url "https://api.oddswire.io/v1/fixtures" \
+  --data-urlencode "bookmakers=$ODDSWIRE_BOOKMAKER" \
+  --data-urlencode "sport=$ODDSWIRE_SPORT" \
+  --data-urlencode "phase=live" \
+  --header "X-API-Key: $ODDSWIRE_API_KEY"
+```
+
+Copy the exact `fixture_ref` from the returned fixture into `FIXTURE_ID`. It binds the original bookmaker, sport and fixture identity. For current odds, use [Get odds](/reference/listOdds) with this `fixture` and `phase=live`.
+
+## Read scores and statistics
+
+<CodeGroup>
+
+```bash Scores
+curl --get --max-time 25 \
+  --url "https://api.oddswire.io/v1/scores" \
+  --data-urlencode "fixture=$FIXTURE_ID" \
+  --header "X-API-Key: $ODDSWIRE_API_KEY"
+```
+
+```bash Statistics
+curl --get --max-time 25 \
+  --url "https://api.oddswire.io/v1/statistics" \
+  --data-urlencode "fixture=$FIXTURE_ID" \
+  --header "X-API-Key: $ODDSWIRE_API_KEY"
+```
+
+</CodeGroup>
+
+Both operations return `data`, `missing` and `meta`. A completed nonempty match-state page costs one included credit. Empty coverage, errors and 304 responses are free. Use the [score reference](/reference/getScores) and [statistics reference](/reference/getStatistics) for the exact schema.
+
+| Field | Meaning |
+| --- | --- |
+| `fixture_ref`, `bookmaker_id`, `sport`, `fixture_id` | Original scoped fixture identity |
+| `score` and `clock` | Source-confirmed score or clock when supplied |
+| `statistics` | Available side-specific values with names, and periods where supplied |
+| `detailed_statistics` | Optional independently authorized provider data with exact native match identity and original evidence |
+| `received_at`, `fresh_until` | The observation clock and its original expiry |
+
+Detailed statistics have their own `provider`, `native_match_id`, `capture_id`, `context_capture_id`, `received_at` and `fresh_until`. Player entries retain `native_player_id`, side, name and available statistic values. Team entries retain their native team identity and available fields. Dota maps and series retain their separate native identities. Keep IDs and statistic values as strings wherever the schema specifies them. Treat absent optional fields as unavailable and never carry a previous player's values into a fresh incomplete frame.
+
+## Observed coverage
+
+As of 22 December 2026, authorized production checks verified live football, tennis and basketball odds, scores and selected statistics, and pre-match odds for all five titles. Dota 2 additionally passed authenticated live REST and WebSocket delivery with 10 players and eight fields: kills, deaths, assists, last hits, denies, gold, level and net worth. NBA's supplementary feed returned 35 player rows and 20 fields for a completed-game test; detailed in-game acceptance is scheduled. CS2 pre-match odds and WebSocket delivery passed, with live scores, map/round and player-statistics verification pending. Competition-level availability and ongoing data access depend on the agreed account scope.
+
+Use [service status](https://oddswire.io/status) for current availability observations. If a match or detailed statistic is unavailable, withhold it after its original expiry and retain the missing-coverage reason.
+
+## Stream an authorized match
+
+Use the [WebSocket protocol](/websocket) with `namespace=current`, an exact `fixture` or comma-separated `fixtures`, and `topic=match` for live odds, score and available statistics. `topic=scores` or `topic=statistics` requests the corresponding state. A current subscription replaces its entire view on each snapshot.

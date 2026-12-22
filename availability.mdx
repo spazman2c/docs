@@ -35,8 +35,7 @@ export const LiveCatalogue = () => {
   const config = catalogue.document;
   const money = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value / 100);
   const books = config.bookmakers.filter((book) => book.active);
-  const allowedSports = ['football', 'formula-1', 'horse-racing', 'ufc', 'basketball', 'cricket', 'tennis'];
-  const sports = config.sports.filter((sport) => sport.active && allowedSports.includes(sport.id));
+  const sports = config.sports.filter((sport) => sport.active);
   return <div>
     <p>{books.length} bookmakers and {sports.length} sports. Monthly draft estimates in USD; availability depends on your account coverage.</p>
     <table><thead><tr><th>Bookmaker</th><th>Region package</th><th>Monthly base estimate</th></tr></thead>
@@ -83,7 +82,7 @@ Sign in to [your workspace](https://oddswire.io/app) and check [Coverage](https:
 
 ## Current sport scope
 
-The public plan catalogue lists current sports and prices below. Football (Soccer), F1, Horse Racing, UFC, Basketball, Cricket and Tennis are the general catalogue scope. Counter-Strike 2 (`esports-counter-strike`) and Dota 2 (`esports-dota`) are additional account-scoped evaluation titles. Their pre-match odds have been verified, and Dota 2 live odds, scores and detailed statistics have also passed live API and WebSocket checks. Live NBA and CS2 acceptance remains in progress. Consult [match statistics](/match-statistics) for observed fields and limits. Coverage remains source-dependent, including competition scope. UFC and F1 refer to those specific sports.
+The live plan catalogue below lists current active sports and prices. Basketball includes NBA coverage where enabled. Counter-Strike 2 (`esports-counter-strike`) and Dota 2 (`esports-dota`) use distinct sport IDs and explicitly scoped evaluation access. Their pre-match odds have been verified, and Dota 2 live odds, scores and detailed statistics have also passed live API and WebSocket checks. Live NBA and CS2 acceptance remains in progress. Consult [match statistics](/match-statistics) for observed fields and limits. Coverage remains source-dependent, including competition scope. UFC and F1 refer to those specific sports.
 
 ## Current catalogue and estimates
 

@@ -5,7 +5,7 @@ description: "Install the Oddswire CLI, connect your workspace, browse and compa
 
 Use `oddswire` to find matches and read current odds from your terminal. [Install](#install), [connect a workspace](#connect-a-workspace), and [open your first match](#browse-live-odds). For scripting, jump to the [command reference](#command-reference).
 
-This guide covers the public CLI release v0.1.0. Have an Oddswire workspace with an active API key and current odds access for the bookmaker and sport you want to browse.
+This guide covers the public CLI release v0.1.1. Have an Oddswire workspace with an active API key and current odds access for the bookmaker and sport you want to browse.
 
 ## Install
 
@@ -14,7 +14,7 @@ This guide covers the public CLI release v0.1.0. Have an Oddswire workspace with
 The installer supports Apple silicon and Intel Macs, plus Linux x64 and Arm64. It downloads the matching archive, checks its SHA-256 digest, and installs the executable.
 
 ```sh
-curl -fsS https://oddswire.io/downloads/cli/v0.1.0/install.sh -o oddswire-install.sh
+curl -fsS https://oddswire.io/downloads/cli/v0.1.1/install.sh -o oddswire-install.sh
 sh oddswire-install.sh
 ~/.local/bin/oddswire version
 ```
@@ -30,12 +30,12 @@ Set `ODDSWIRE_INSTALL_DIR` when running the installer to choose a different dire
 
 ### Windows and manual installation
 
-Download the archive for your operating system and CPU. Compare its SHA-256 digest with the entry for that exact filename. Extract the archive and place the executable in a directory on your `PATH`. Run `oddswire version` to confirm the release. [CLI downloads](https://oddswire.io/cli) · [SHA-256 checksums](https://oddswire.io/downloads/cli/v0.1.0/SHA256SUMS)
+Download the archive for your operating system and CPU. Compare its SHA-256 digest with the entry for that exact filename. Extract the archive and place the executable in a directory on your `PATH`. Run `oddswire version` to confirm the release. [CLI downloads](https://oddswire.io/cli) · [SHA-256 checksums](https://oddswire.io/downloads/cli/v0.1.1/SHA256SUMS)
 
 On Windows x64, extract the ZIP and run these commands from PowerShell. Run the first command from the download folder and the second from the extracted folder.
 
 ```powershell
-Get-FileHash .\oddswire_0.1.0_windows_amd64.zip -Algorithm SHA256
+Get-FileHash .\oddswire_0.1.1_windows_amd64.zip -Algorithm SHA256
 .\oddswire.exe version
 ```
 
@@ -151,7 +151,7 @@ Help, version, and completion work without signing in. See `oddswire completion 
 | `--cursor CURSOR` | Fixtures and odds | Continue from the previous response with the same filters. |
 | `--all-accessible` | Odds | Request one page of odds from the accessible bookmaker scope, with any sport or bookmaker filters applied. |
 
-The seven sport IDs are `football` for association football (soccer), `formula-1`, `horse-racing`, `ufc`, `basketball`, `cricket`, and `tennis`. Use the workspace’s entitlements and coverage reports to see which bookmaker and sport pairs supply data to you.
+The nine current catalogue sport IDs are `football` for association football (soccer), `formula-1`, `horse-racing`, `ufc`, `basketball` (including NBA), `cricket`, `tennis`, `esports-counter-strike` (CS2), and `esports-dota` (Dota 2). Use the workspace’s entitlements and coverage reports to see which bookmaker and sport pairs supply data to you.
 
 ### Global options
 
